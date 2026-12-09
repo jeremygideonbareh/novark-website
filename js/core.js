@@ -683,19 +683,62 @@ export function initSiteViewer() {
 export function initFooterMotion() {
   const gsap = window.gsap;
   const ScrollTrigger = window.ScrollTrigger;
-  if (gsap && ScrollTrigger && !state.motionOff) {
-    const wordmark = document.querySelector(".footer__wordmark");
-    if (wordmark) {
-      gsap.fromTo(
-        wordmark,
-        { yPercent: 44, opacity: 0.25 },
-        {
-          yPercent: 0,
-          opacity: 1,
-          ease: "none",
-          scrollTrigger: { trigger: ".footer", start: "top 95%", end: "bottom bottom", scrub: true },
-        }
-      );
+  const footerScene = document.querySelector(".footer-scene");
+
+  if (gsap && ScrollTrigger && footerScene && !state.motionOff) {
+    const bgPlane = footerScene.querySelector(".footer-plane--bg");
+    const studioPlane = footerScene.querySelector(".footer-plane--studio");
+    const fgPlane = footerScene.querySelector(".footer-plane--fg");
+    const wordmark = footerScene.querySelector(".footer__wordmark");
+
+    const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+    const smoothstep = (a, b, x) => {
+      const t = clamp((x - a) / (b - a));
+      return t * t * (3 - 2 * t);
+    };
+
+    const syncFooter = (p) => {
+      if (bgPlane) bgPlane.style.transform = `translate3d(0, ${((1 - p) * 3.0 - 1.5).toFixed(2)}%, 0) scale(${(1.06 - p * 0.04).toFixed(4)})`;
+      if (studioPlane) studioPlane.style.transform = `translate3d(0, ${((1 - p) * 7.5 - 2.0).toFixed(2)}%, 0) scale(${(1.12 - p * 0.07).toFixed(4)})`;
+      if (fgPlane) fgPlane.style.transform = `translate3d(0, ${((1 - p) * 13.5 - 2.5).toFixed(2)}%, 0) scale(${(1.19 - p * 0.11).toFixed(4)})`;
+      if (wordmark) {
+        const riseP = smoothstep(0.18, 0.86, p);
+        const y = (1 - riseP) * (state.vw <= 720 ? 52 : 68);
+        wordmark.style.transform = `translate3d(0, ${y.toFixed(2)}%, 0)`;
+        wordmark.style.opacity = (0.08 + riseP * 0.92).toFixed(3);
+      }
+    };
+
+    syncFooter(0);
+    ScrollTrigger.create({
+      trigger: footerScene,
+      start: "top bottom",
+      end: "bottom bottom",
+      scrub: true,
+      onUpdate: (s) => syncFooter(s.progress),
+    });
+
+    if (!state.isTouch) {
+      let active = false;
+      ScrollTrigger.create({
+        trigger: footerScene,
+        start: "top bottom",
+        end: "bottom top",
+        onToggle: (s) => { active = s.isActive; },
+      });
+
+      const imgsBg = bgPlane?.querySelectorAll("img") || [];
+      const imgsSt = studioPlane?.querySelectorAll("img") || [];
+      const imgsFg = fgPlane?.querySelectorAll("img") || [];
+
+      footerScene.addEventListener("pointermove", (e) => {
+        if (!active) return;
+        const nx = e.clientX / state.vw - 0.5;
+        const ny = e.clientY / state.vh - 0.5;
+        imgsBg.forEach((el) => { el.style.transform = `translate3d(${(nx * -6).toFixed(1)}px, ${(ny * -4).toFixed(1)}px, 0)`; });
+        imgsSt.forEach((el) => { el.style.transform = `translate3d(${(nx * -14).toFixed(1)}px, ${(ny * -9).toFixed(1)}px, 0)`; });
+        imgsFg.forEach((el) => { el.style.transform = `translate3d(${(nx * -26).toFixed(1)}px, ${(ny * -16).toFixed(1)}px, 0)`; });
+      }, { passive: true });
     }
   }
 

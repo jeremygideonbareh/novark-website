@@ -130,7 +130,7 @@ async def main():
             ("d_07_srv_stone", "Services: Stone Band", "#services", 0.28),
             ("d_08_srv_red", "Services: Vermilion Band", "#services", 0.56),
             ("d_09_clients", "Process & Client Wall", "#clients", 0.35),
-            ("d_10_footer", "Obsidian Footer", "#footer", 0.35),
+            ("d_10_footer", "Footer 4-Plane Parallax", "#footer", "footer_mid"),
         ]
         for fname, lbl, sel, frac in targets:
             if isinstance(frac, str):
@@ -148,6 +148,13 @@ async def main():
                       else if ('{frac}' === 'work_mid' && work) {{
                         const wt = work.getBoundingClientRect().top + window.scrollY;
                         window.scrollTo(0, wt + window.innerHeight * 0.08);
+                      }}
+                      else if ('{frac}' === 'footer_mid') {{
+                        const fs = document.querySelector('#footer .footer-scene');
+                        if (fs) {{
+                          const ftop = fs.getBoundingClientRect().top + window.scrollY;
+                          window.scrollTo(0, ftop + Math.max(1, fs.offsetHeight - window.innerHeight) * 0.82);
+                        }}
                       }}
                     }}"""
                 )
@@ -261,10 +268,11 @@ async def main():
         await page.screenshot(path=str(fp))
         pages_shots.append(("About: Launch Reel", fp))
 
-        await page.evaluate("document.getElementById('footer')?.scrollIntoView()")
+        await page.evaluate("document.querySelector('#footer .footer-base')?.scrollIntoView({block: 'end'})")
         await page.wait_for_timeout(250)
         await page.click("[data-motion-toggle]")
         await page.wait_for_load_state("networkidle")
+        await page.evaluate("document.getElementById('footer')?.scrollIntoView()")
         await page.wait_for_timeout(280)
         motion_off_persisted = await page.evaluate("document.documentElement.classList.contains('motion-off')")
         fp = SHOTS / "d_motion_off.png"
