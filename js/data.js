@@ -1,6 +1,5 @@
 /**
  * novark — Structured agency data (real live captures + marked placeholders).
- * See DIRECTION.md §7 for the full confirmation checklist.
  */
 
 export const NOVARK_CONFIG = {
@@ -11,50 +10,50 @@ export const NOVARK_CONFIG = {
   email: "hello@novark.studio", // Placeholder — awaiting Jeremy's final address
   instagram: "@novark.studio",   // Placeholder — awaiting Jeremy's final handle
   location: "Shillong & Beyond",
-  proofStat: {
-    count: 20,
-    suffix: "+",
-    windowLabel: "clients in the last 6 months",
-    regionLabel: "happy clients across Shillong & beyond",
-  },
 };
 
 export const SERVICES = [
   {
     id: "websites",
-    num: "01",
+    num: "( 1 — 3 )",
     title: "Websites",
     kicker: "CUSTOM DESIGN · MOTION · SPEED",
     summary:
       "Editorial, fast-loading websites engineered around real photography and clear conversion paths — built to turn local searches into booked enquiries.",
     deliverables: ["Custom architecture", "Scroll storytelling", "Mobile-first speed", "Local SEO basics"],
     ctaLabel: "Start a website",
-    basePath: "assets/img/services/srv-websites",
-    alt: "Daylight studio desk with a brushed aluminum laptop, cotton wireframe sketchbook, and ceramic cup",
+    img: "assets/img/services/srv-websites.webp",
+    imgS: "assets/img/services/srv-websites-s.webp",
+    alt: "Open brushed aluminum laptop displaying an editorial grid layout on travertine stone",
+    tone: "stone",
   },
   {
     id: "chatbots",
-    num: "02",
+    num: "( 2 — 3 )",
     title: "AI Chatbots",
     kicker: "WHATSAPP & WEB AUTOMATION",
     summary:
       "Calm, accurate assistants trained on your actual catalogue, pricing, and slots — answering customer questions and qualifying bookings round the clock.",
     deliverables: ["WhatsApp integration", "Slot & quote triage", "Catalogue memory", "Human handoff"],
     ctaLabel: "Build an assistant",
-    basePath: "assets/img/services/srv-chatbots",
-    alt: "Natural oak retail counter with a matte smartphone displaying a calm chat thread, brass bell, and glass carafe",
+    img: "assets/img/services/srv-chatbots.webp",
+    imgS: "assets/img/services/srv-chatbots-s.webp",
+    alt: "Matte smartphone in a travertine dock on a light-oak counter beside a brass bell",
+    tone: "accent",
   },
   {
     id: "stores",
-    num: "03",
+    num: "( 3 — 3 )",
     title: "Online Stores",
     kicker: "CATALOGUE · UPI · ORDER FLOW",
     summary:
       "Tactile online storefronts built for phones first — crisp product galleries, effortless bag flows, and friction-free UPI or WhatsApp checkout.",
     deliverables: ["Custom storefront UI", "UPI & card checkout", "WhatsApp order relay", "Inventory control"],
     ctaLabel: "Launch a store",
-    basePath: "assets/img/services/srv-stores",
-    alt: "Travertine packing table with an unbleached linen parcel box, handheld payment terminal, and cotton ribbon",
+    img: "assets/img/services/srv-stores.webp",
+    imgS: "assets/img/services/srv-stores-s.webp",
+    alt: "Unbleached linen parcel box with charcoal tissue, handheld payment terminal, and stoneware",
+    tone: "stone",
   },
 ];
 
@@ -62,17 +61,17 @@ export const PROCESS_STEPS = [
   {
     num: "01",
     title: "Discover",
-    copy: "We audit how customers currently find you, map what slows them down, and lock a single clear conversion goal.",
+    copy: "We audit how customers currently find you, map what slows them down, and lock one clear conversion goal.",
   },
   {
     num: "02",
     title: "Direction",
-    copy: "Palette, typography, photography, and motion rhythm are art-directed upfront so nothing looks like a recycled template.",
+    copy: "Palette, typography, photography, and motion rhythm are art-directed upfront so nothing looks like a template.",
   },
   {
     num: "03",
     title: "Build & Motion",
-    copy: "Hand-coded static speed, tactile 2D/3D choreography, and real phone testing before a single line ships.",
+    copy: "Hand-coded static speed, tactile scroll choreography, and real phone testing before a single line ships.",
   },
   {
     num: "04",
@@ -153,14 +152,14 @@ export const PROJECTS = [
     desktopImgS: "assets/img/work/aidenstore-desktop-s.webp",
     mobileImg: "assets/img/work/aidenstore-mobile.webp",
     tags: ["E-Commerce", "Catalogue", "Performance"],
-    featured: false,
+    featured: true,
   },
   {
     id: "concierge-chatbot",
     num: "05",
     client: "Local Concierge AI",
     category: "chatbots",
-    categoryLabel: "AI Chatbot",
+    categoryLabel: "AI Chatbot · Prototype",
     year: "2026",
     outcome: "24/7 bilingual booking assistant that qualifies custom orders and hands clean summaries to WhatsApp.",
     liveUrl: null,
@@ -175,7 +174,7 @@ export const PROJECTS = [
     num: "06",
     client: "Shillong Goods Store",
     category: "stores",
-    categoryLabel: "Online Store",
+    categoryLabel: "Online Store · Prototype",
     year: "2026",
     outcome: "Lightweight static commerce architecture pairing instant UPI checkout with same-day dispatch tracking.",
     liveUrl: null,

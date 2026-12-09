@@ -1,17 +1,36 @@
 /**
- * novark — Work Page Controller
- * Discipline filters + Gallery / Filmstrip (Obys-style) / List (Duo-style)
- * + Accessible Project Inspection Modal + Deep-link hash opening.
+ * novark v2 — Work Page Controller (Duo Studio /work recreation)
+ * Discipline filters + Grid (2-col edge-to-edge) / Gallery (desktop+mobile) / List (cursor preview)
+ * + Accessible Project Inspection Modal.
  */
 import { initShared, setBackgroundInert, state, trapFocusIn } from "./core.js";
 import { PROJECTS } from "./data.js";
 
 let currentFilter = "all";
-let currentView = "gallery";
-let filmIdx = 0;
+let currentView = "grid";
 
 function getFiltered() {
   return currentFilter === "all" ? PROJECTS : PROJECTS.filter((p) => p.category === currentFilter);
+}
+
+function renderGrid(list) {
+  const el = document.getElementById("view-grid");
+  if (!el) return;
+  const small = state.isTouch || state.vw < 760;
+  el.innerHTML = list
+    .map(
+      (p) => `
+    <button type="button" class="duo-tile" data-inspect="${p.id}" data-cursor="Inspect" aria-label="Inspect ${p.client}">
+      <div class="duo-tile__media">
+        <img src="${small ? p.desktopImgS : p.desktopImg}" alt="${p.client} — ${p.categoryLabel}" loading="lazy" decoding="async" />
+      </div>
+      <div class="duo-tile__meta">
+        <span class="duo-tile__name">${p.client}</span>
+        <span class="t-kicker">${p.categoryLabel} · ${p.year}</span>
+      </div>
+    </button>`
+    )
+    .join("");
 }
 
 function renderGallery(list) {
@@ -22,7 +41,7 @@ function renderGallery(list) {
     .map(
       (p) => `
     <article class="gallery-item" id="${p.id}">
-      <div class="gallery-item__stage" data-clip-reveal>
+      <div class="gallery-item__stage">
         <img class="gallery-item__desktop" src="${small ? p.desktopImgS : p.desktopImg}" alt="${p.client} desktop showcase" loading="lazy" decoding="async" />
         <img class="gallery-item__mobile" src="${p.mobileImg}" alt="${p.client} mobile screen" loading="lazy" decoding="async" />
       </div>
@@ -41,74 +60,6 @@ function renderGallery(list) {
     </article>`
     )
     .join("");
-}
-
-function updateFilmstripPosition(list) {
-  const track = document.getElementById("filmstrip-track");
-  const slides = document.querySelectorAll(".film-slide");
-  const railBtns = document.querySelectorAll(".film-rail__btn");
-  const metaTitle = document.getElementById("film-active-title");
-  const metaSub = document.getElementById("film-active-sub");
-  if (!track || !slides.length) return;
-
-  filmIdx = Math.max(0, Math.min(list.length - 1, filmIdx));
-  slides.forEach((s, i) => s.classList.toggle("is-active", i === filmIdx));
-  railBtns.forEach((b, i) => b.classList.toggle("is-active", i === filmIdx));
-
-  const active = list[filmIdx];
-  if (metaTitle && active) metaTitle.textContent = active.client;
-  if (metaSub && active) metaSub.textContent = `${active.categoryLabel} · ${active.outcome}`;
-
-  if (state.isTouch) {
-    const activeSlide = slides[filmIdx];
-    const stage = track.parentElement;
-    if (activeSlide && stage) {
-      const targetLeft = activeSlide.offsetLeft - (stage.clientWidth - activeSlide.offsetWidth) * 0.5;
-      stage.scrollTo({ left: Math.max(0, targetLeft), behavior: "smooth" });
-    }
-  } else {
-    const activeSlide = slides[filmIdx];
-    const stage = track.parentElement;
-    if (activeSlide && stage) {
-      const stageW = stage.clientWidth;
-      const slideCenter = activeSlide.offsetLeft + activeSlide.offsetWidth * 0.5;
-      const tx = stageW * 0.5 - slideCenter;
-      track.style.transform = `translate3d(${tx.toFixed(1)}px, 0, 0)`;
-    }
-  }
-}
-
-function renderFilmstrip(list) {
-  const track = document.getElementById("filmstrip-track");
-  const indexEl = document.getElementById("film-rail-index");
-  if (!track || !indexEl) return;
-  const small = state.isTouch || state.vw < 760;
-
-  track.innerHTML = list
-    .map(
-      (p, i) => `
-    <div class="film-slide ${i === filmIdx ? "is-active" : ""}" data-film-slide="${i}">
-      <button type="button" class="film-slide__frame" data-cursor="Inspect" data-inspect="${p.id}" aria-label="Inspect ${p.client}">
-        <img src="${small ? p.desktopImgS : p.desktopImg}" alt="${p.client} preview" loading="lazy" decoding="async" />
-      </button>
-      <div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:14px;">
-        <span class="t-kicker">${p.num} · ${p.categoryLabel}</span>
-        ${p.liveUrl ? `<a class="btn-link" href="${p.liveUrl}" target="_blank" rel="noopener">Visit live &nearr;</a>` : `<span class="t-kicker">Prototype</span>`}
-      </div>
-    </div>`
-    )
-    .join("");
-
-  indexEl.innerHTML = list
-    .map(
-      (p, i) => `
-    <button type="button" class="film-rail__btn ${i === filmIdx ? "is-active" : ""}" data-film-jump="${i}">
-      ${p.num} ${p.client}
-    </button>`
-    )
-    .join("");
-
-  requestAnimationFrame(() => updateFilmstripPosition(list));
 }
 
 function renderList(list) {
@@ -130,7 +81,6 @@ function renderList(list) {
     )
     .join("");
 
-  // Damped cursor preview thumbnail for List view
   const preview = document.getElementById("list-preview");
   const previewImg = preview?.querySelector("img");
   if (preview && previewImg && !state.isTouch && !state.motionOff) {
@@ -142,18 +92,15 @@ function renderList(list) {
       row.addEventListener("pointermove", (e) => {
         preview.style.transform = `translate3d(${(e.clientX + 24).toFixed(1)}px, ${(e.clientY - 90).toFixed(1)}px, 0)`;
       });
-      row.addEventListener("pointerleave", () => {
-        preview.classList.remove("is-visible");
-      });
+      row.addEventListener("pointerleave", () => preview.classList.remove("is-visible"));
     });
   }
 }
 
 function renderAll() {
   const list = getFiltered();
-  if (filmIdx >= list.length) filmIdx = 0;
+  renderGrid(list);
   renderGallery(list);
-  renderFilmstrip(list);
   renderList(list);
 
   document.querySelectorAll(".work-view").forEach((v) => {
@@ -217,6 +164,16 @@ function initModal() {
 }
 
 function initControls() {
+  // Deep-link hash support (e.g. work.html#robert-junior opens Gallery right on that project)
+  if (location.hash && PROJECTS.some((p) => `#${p.id}` === location.hash)) {
+    currentView = "gallery";
+    document.querySelectorAll("[data-view-btn]").forEach((b) => {
+      const active = b.dataset.viewBtn === "gallery";
+      b.classList.toggle("is-active", active);
+      b.setAttribute("aria-pressed", String(active));
+    });
+  }
+
   document.querySelectorAll("[data-filter]").forEach((btn) => {
     btn.addEventListener("click", () => {
       currentFilter = btn.dataset.filter;
@@ -244,90 +201,15 @@ function initControls() {
       else window.scrollTo(0, 0);
     });
   });
-
-  document.getElementById("film-prev")?.addEventListener("click", () => {
-    filmIdx = Math.max(0, filmIdx - 1);
-    updateFilmstripPosition(getFiltered());
-  });
-  document.getElementById("film-next")?.addEventListener("click", () => {
-    const list = getFiltered();
-    filmIdx = Math.min(list.length - 1, filmIdx + 1);
-    updateFilmstripPosition(list);
-  });
-
-  document.addEventListener("click", (e) => {
-    const jump = e.target.closest("[data-film-jump]");
-    if (!jump) return;
-    filmIdx = Number(jump.dataset.filmJump || 0);
-    updateFilmstripPosition(getFiltered());
-  });
-
-  window.addEventListener("keydown", (e) => {
-    if (currentView !== "filmstrip") return;
-    if (e.key === "ArrowRight") {
-      const list = getFiltered();
-      filmIdx = Math.min(list.length - 1, filmIdx + 1);
-      updateFilmstripPosition(list);
-    } else if (e.key === "ArrowLeft") {
-      filmIdx = Math.max(0, filmIdx - 1);
-      updateFilmstripPosition(getFiltered());
-    }
-  });
-
-  // Touch swipe sync for Filmstrip
-  const filmStage = document.querySelector(".filmstrip-stage");
-  if (filmStage && state.isTouch) {
-    let swipeTimer = null;
-    filmStage.addEventListener(
-      "scroll",
-      () => {
-        clearTimeout(swipeTimer);
-        swipeTimer = setTimeout(() => {
-          const slides = document.querySelectorAll(".film-slide");
-          if (!slides.length) return;
-          const center = filmStage.scrollLeft + filmStage.clientWidth * 0.5;
-          let best = 0;
-          let bestDist = Infinity;
-          slides.forEach((s, i) => {
-            const d = Math.abs(s.offsetLeft + s.offsetWidth * 0.5 - center);
-            if (d < bestDist) {
-              bestDist = d;
-              best = i;
-            }
-          });
-          if (best !== filmIdx) {
-            filmIdx = best;
-            const list = getFiltered();
-            slides.forEach((s, i) => s.classList.toggle("is-active", i === filmIdx));
-            document.querySelectorAll(".film-rail__btn").forEach((b, i) => b.classList.toggle("is-active", i === filmIdx));
-            const active = list[filmIdx];
-            const metaTitle = document.getElementById("film-active-title");
-            const metaSub = document.getElementById("film-active-sub");
-            if (metaTitle && active) metaTitle.textContent = active.client;
-            if (metaSub && active) metaSub.textContent = `${active.categoryLabel} · ${active.outcome}`;
-          }
-        }, 70);
-      },
-      { passive: true }
-    );
-  }
-
-  window.addEventListener("resize", () => {
-    if (currentView === "filmstrip") updateFilmstripPosition(getFiltered());
-  });
 }
 
 renderAll();
-initShared();
 initControls();
+initShared();
 initModal();
 
 if (window.gsap && !state.motionOff) {
   window.gsap.from(".page-head .split-line__inner", {
-    yPercent: 115,
-    duration: 0.85,
-    stagger: 0.08,
-    ease: "expo.out",
-    clearProps: "transform",
+    yPercent: 115, duration: 0.85, stagger: 0.08, ease: "expo.out", clearProps: "transform",
   });
 }

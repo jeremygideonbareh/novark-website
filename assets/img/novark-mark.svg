@@ -1,5 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="390 78 106 106" role="img" aria-label="novark mark">
-  <polygon points="397,176 412,176 443.4,114 443.4,84" fill="currentColor"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="360 78 135 104" role="img" aria-label="novark monogram">
+  <polygon points="366,84 381,84 412.4,146 412.4,176" fill="currentColor"/>
+  <polygon points="412,146 412,176 443.4,114 443.4,84" fill="currentColor"/>
   <polygon points="442.8,84 442.8,114 474,176 489,176" fill="currentColor"/>
   <circle cx="443" cy="158" r="9.5" fill="currentColor"/>
 </svg>

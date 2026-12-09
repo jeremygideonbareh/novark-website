@@ -6,7 +6,7 @@
   <title>novark — Websites, AI Chatbots &amp; Online Stores</title>
   <meta name="description" content="novark is a digital agency building bespoke websites, AI chatbots, and online stores for local businesses across Shillong and beyond." />
   <meta property="og:title" content="novark — We build what brings customers." />
-  <meta property="og:description" content="Websites, AI chatbots, and online stores designed for clarity, high motion, and real customer conversion." />
+  <meta property="og:description" content="Websites, AI chatbots, and online stores designed for clarity, deliberate motion, and customer conversion." />
   <meta property="og:image" content="assets/img/og-cover.png" />
   <meta property="og:type" content="website" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
@@ -17,59 +17,43 @@
       r.classList.add("js");
       if (window.matchMedia("(pointer: coarse)").matches) r.classList.add("touch");
       if (localStorage.getItem("novark_motion") === "off") r.classList.add("motion-off");
+      if (localStorage.getItem("novark_theme") === "pm") r.classList.add("theme-pm");
     })();
   </script>
-
-  <!-- Import map MUST precede modulepreload for Three.js resolution under CPU throttling -->
-  <script type="importmap">
-    {
-      "imports": {
-        "three": "./vendor/three/three.module.js",
-        "three/addons/": "./vendor/three/examples/jsm/"
-      }
-    }
-  </script>
-  <link rel="modulepreload" href="vendor/three/three.module.js" />
-  <link rel="modulepreload" href="vendor/three/examples/jsm/environments/RoomEnvironment.js" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
 
-  <!-- Preloader (exact novark peak + dot animation matching launch reel) -->
+  <!-- Duo-Style Preloader with va• monogram -->
   <div id="loader" class="loader" aria-label="Loading novark">
     <div class="loader__inner">
-      <svg class="loader__svg" viewBox="150 30 520 156" role="img" aria-label="novark">
-        <defs>
-          <clipPath id="ld-k-clip"><rect x="594" y="84" width="110" height="92" /></clipPath>
-        </defs>
-        <g class="ld-wing">
-          <path d="M 166 84 L 166 176 M 166 126 A 35 35.25 0 0 1 236 126 L 236 176" fill="none" stroke="#FFFFFF" stroke-width="13.5" stroke-linecap="butt" stroke-linejoin="miter" />
-          <circle cx="298" cy="130" r="39.25" fill="none" stroke="#FFFFFF" stroke-width="13.5" />
-          <polygon points="366,84 381,84 412.4,146 412.4,176" fill="#FFFFFF" />
-        </g>
-        <polygon id="ld-peak-left" points="412,146 412,176 443.4,114 443.4,84" fill="#FFFFFF" />
-        <polygon id="ld-peak-right" points="442.8,84 442.8,114 474,176 489,176" fill="#FFFFFF" />
-        <circle id="ld-dot" cx="443" cy="158" r="9.5" fill="#D94326" />
-        <g class="ld-wing">
-          <path d="M 520 84 L 520 176 M 520 124 A 30 33.25 0 0 1 568 90.75" fill="none" stroke="#FFFFFF" stroke-width="13.5" stroke-linecap="butt" />
-          <path d="M 594 36 L 594 176" fill="none" stroke="#FFFFFF" stroke-width="13.5" stroke-linecap="butt" />
-          <g clip-path="url(#ld-k-clip)">
-            <path d="M 656 80 L 598 130 L 660 180" fill="none" stroke="#FFFFFF" stroke-width="13.5" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="8" />
-          </g>
-        </g>
-      </svg>
+      <div class="loader__stage">
+        <div class="loader__thumb">
+          <img src="assets/img/studio-anchor-s.webp" alt="" />
+        </div>
+        <svg class="loader__mark" viewBox="360 78 135 104" role="img" aria-label="novark">
+          <polygon points="366,84 381,84 412.4,146 412.4,176" fill="currentColor" />
+          <polygon points="412,146 412,176 443.4,114 443.4,84" fill="currentColor" />
+          <polygon points="442.8,84 442.8,114 474,176 489,176" fill="currentColor" />
+          <circle cx="443" cy="158" r="9.5" fill="#D94326" />
+        </svg>
+        <div class="loader__thumb">
+          <img src="assets/img/services/srv-websites-s.webp" alt="" />
+        </div>
+      </div>
       <div class="loader__meta">
-        <span>DIGITAL AGENCY · SHILLONG &amp; BEYOND</span>
+        <span>NOVARK STUDIO · SHILLONG</span>
         <span id="loader-pct">0%</span>
       </div>
     </div>
   </div>
 
-  <!-- Shared Page Transition Wipe -->
+  <!-- Page Transition Wipe -->
   <div id="page-wipe" class="page-wipe" aria-hidden="true">
-    <svg viewBox="390 78 106 106">
-      <polygon points="397,176 412,176 443.4,114 443.4,84" fill="#FFFFFF" />
+    <svg viewBox="360 78 135 104">
+      <polygon points="366,84 381,84 412.4,146 412.4,176" fill="#FFFFFF" />
+      <polygon points="412,146 412,176 443.4,114 443.4,84" fill="#FFFFFF" />
       <polygon points="442.8,84 442.8,114 474,176 489,176" fill="#FFFFFF" />
       <circle cx="443" cy="158" r="9.5" fill="#D94326" />
     </svg>
@@ -80,46 +64,42 @@
     <div class="cursor__dot"><span class="cursor__label"></span></div>
   </div>
 
-  <!-- Navigation (outer handles scroll hide; inner handles entrance) -->
-  <header class="nav">
+  <!-- Duo 3-Zone Header -->
+  <header class="nav nav--over-hero">
     <div class="nav__inner">
       <nav class="nav__links" aria-label="Primary navigation">
-        <a class="nav__link" href="work.html">Work</a>
+        <a class="nav__link" href="work.html">+ Work</a>
         <a class="nav__link" href="about.html">About</a>
       </nav>
       <a class="nav__brand" href="index.html" aria-label="novark home">
-        <svg viewBox="156 32 512 152" aria-hidden="true">
-          <defs><clipPath id="nav-k-clip"><rect x="594" y="84" width="110" height="92" /></clipPath></defs>
-          <path d="M 166 84 L 166 176 M 166 126 A 35 35.25 0 0 1 236 126 L 236 176" fill="none" stroke="currentColor" stroke-width="13.5" stroke-linecap="butt" stroke-linejoin="miter" />
-          <circle cx="298" cy="130" r="39.25" fill="none" stroke="currentColor" stroke-width="13.5" />
+        <svg viewBox="360 78 135 104" aria-hidden="true">
           <polygon points="366,84 381,84 412.4,146 412.4,176" fill="currentColor" />
           <polygon points="412,146 412,176 443.4,114 443.4,84" fill="currentColor" />
           <polygon points="442.8,84 442.8,114 474,176 489,176" fill="currentColor" />
           <circle cx="443" cy="158" r="9.5" fill="#D94326" />
-          <path d="M 520 84 L 520 176 M 520 124 A 30 33.25 0 0 1 568 90.75" fill="none" stroke="currentColor" stroke-width="13.5" stroke-linecap="butt" />
-          <path d="M 594 36 L 594 176" fill="none" stroke="currentColor" stroke-width="13.5" stroke-linecap="butt" />
-          <g clip-path="url(#nav-k-clip)">
-            <path d="M 656 80 L 598 130 L 660 180" fill="none" stroke="currentColor" stroke-width="13.5" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="8" />
-          </g>
         </svg>
       </a>
       <div class="nav__actions">
+        <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Toggle AM light or PM dark mode">
+          <span data-theme-am class="active">AM</span>/<span data-theme-pm>PM</span>
+        </button>
         <button type="button" class="btn btn--primary nav__cta btn-magnetic" data-open-enquiry data-cursor="Start">Start a project</button>
         <button type="button" class="nav__menu-btn" data-menu-toggle aria-expanded="false" aria-controls="mobile-drawer">Menu</button>
       </div>
     </div>
   </header>
 
-  <!-- Mobile Navigation Drawer -->
+  <!-- Duo Full-Screen Menu Overlay -->
   <div id="mobile-drawer" class="mobile-drawer" hidden>
     <div class="mobile-drawer__top">
       <span class="t-kicker" style="color: var(--dark-muted);">NOVARK STUDIO</span>
-      <button type="button" class="nav__menu-btn" style="display:inline-flex;border-color:rgba(255,255,255,0.24);" data-menu-close>Close</button>
+      <button type="button" class="nav__menu-btn" style="border-color:rgba(255,255,255,0.24);background:transparent;color:var(--dark-ink);" data-menu-close>Close</button>
     </div>
-    <nav class="mobile-drawer__nav" aria-label="Mobile navigation">
+    <nav class="mobile-drawer__nav" aria-label="Full screen menu">
       <a href="index.html">Home</a>
       <a href="work.html">Work</a>
       <a href="about.html">About</a>
+      <button type="button" data-open-enquiry>Contact</button>
     </nav>
     <div class="mobile-drawer__foot">
       <button type="button" class="btn btn--light" data-open-enquiry>Start a project on WhatsApp</button>
@@ -127,110 +107,133 @@
     </div>
   </div>
 
-  <!-- Fixed 3D Stage & Dual-Layer Orbiting Badges -->
-  <canvas id="stage" aria-hidden="true"></canvas>
-  <div id="badges-back" class="badges-layer" aria-hidden="true">
-    <div id="badge-websites" class="orbit-badge"><span class="num">01</span>Websites</div>
-    <div id="badge-chatbots" class="orbit-badge"><span class="num">02</span>AI Chatbots</div>
-    <div id="badge-stores" class="orbit-badge"><span class="num">03</span>Online Stores</div>
-  </div>
-  <div id="badges-front" class="badges-layer" aria-hidden="true"></div>
-
   <main id="main">
-    <!-- 1. Hero -->
-    <section id="hero" class="hero">
-      <div class="hero__grid">
-        <div class="hero__copy">
-          <span class="t-kicker">DIGITAL AGENCY · SHILLONG &amp; BEYOND</span>
-          <h1 class="t-display hero__h1">
-            <span class="split-line"><span class="split-line__inner">We build what</span></span>
-            <span class="split-line"><span class="split-line__inner">brings customers.</span></span>
-          </h1>
-          <p class="hero__sub">Websites, AI chatbots, and online stores built with architectural clarity and deliberate motion for local businesses.</p>
-          <div class="hero__actions">
-            <button type="button" class="btn btn--primary btn-magnetic" data-open-enquiry data-cursor="Book">Start a project</button>
-            <a class="btn-link" href="work.html" data-cursor="Explore">View selected work</a>
-          </div>
+    <!-- 1. HALDE / Scrollcraft 4-Plane Parallax 3D Scroll Hero -->
+    <section id="hero" class="hero-scroll" aria-label="Hero showcase">
+      <div class="hero-sticky">
+        <!-- Layer 0: Clean Inpainted Sky & Distant Valleys (Day -> Blue Hour) -->
+        <div class="hero-plane hero-plane--bg" aria-hidden="true">
+          <picture>
+            <source media="(max-width: 760px)" srcset="assets/img/hero/l0-day-s.webp" />
+            <img src="assets/img/hero/l0-day.webp" alt="" fetchpriority="high" />
+          </picture>
+          <picture>
+            <source media="(max-width: 760px)" srcset="assets/img/hero/l0-dusk-s.webp" />
+            <img class="hero-dusk" src="assets/img/hero/l0-dusk.webp" alt="" />
+          </picture>
         </div>
-        <div class="hero__stage-spacer">
-          <img id="scene-poster" src="assets/3d/novark-mark-poster.webp" alt="Sculpted novark peak mark" />
-        </div>
-      </div>
-      <div class="hero__scroll-cue" aria-hidden="true">
-        <span class="hero__scroll-line"></span>
-        <span>Scroll to unfold</span>
-      </div>
-    </section>
 
-    <!-- 2. 3D Scroll Chapter 1: Mark Turn -->
-    <section id="story-turn" class="chapter chapter--turn" aria-label="Brand craft chapter">
-      <div class="chapter__sticky">
-        <div class="chapter__hud">
-          <div class="corner-tl">
-            <span class="t-kicker">01 / CRAFT</span>
-            <h2 class="t-display chapter__title">Built to feel unmistakable.</h2>
-          </div>
-          <div class="corner-br">
-            <p class="chapter__desc">No recycled templates. Every layout, transition, and material choice earns attention for your brand.</p>
-          </div>
-          <div class="chapter__progress" aria-hidden="true">
-            <span class="t-kicker">01</span>
-            <div class="chapter__bar"><div id="bar-turn" class="chapter__bar-fill"></div></div>
-          </div>
-        </div>
-      </div>
-    </section>
+        <div class="hero-sky-dusk" aria-hidden="true"></div>
 
-    <!-- 3. 3D Scroll Chapter 2: Peak Opens into 3 Services -->
-    <section id="story-open" class="chapter chapter--open" aria-label="Three core capabilities chapter">
-      <div class="chapter__sticky">
-        <div class="chapter__hud">
-          <div class="corner-tl">
-            <span id="open-service-num" class="t-kicker">01 / 03</span>
-            <h2 id="open-service-title" class="t-display chapter__title">Websites</h2>
-          </div>
-          <div class="corner-bl">
-            <p id="open-service-line" class="chapter__desc">Editorial design and rapid local performance built to convert.</p>
-          </div>
-          <div class="chapter__progress" aria-hidden="true">
-            <span class="t-kicker">02</span>
-            <div class="chapter__bar"><div id="bar-open" class="chapter__bar-fill"></div></div>
-          </div>
+        <!-- Sandwiched Display Headline (sits IN FRONT of Layer 0 sky, BEHIND Layer 2 studio pavilion!) -->
+        <div class="hero-sandwich">
+          <h1 class="hero-sandwich__h1">We build what brings customers.</h1>
         </div>
-      </div>
-    </section>
 
-    <!-- 4. 3D Scroll Chapter 3: Re-form & Clean Handoff -->
-    <section id="story-reform" class="chapter chapter--reform" aria-label="Resolution chapter">
-      <div class="chapter__sticky">
-        <div class="chapter__hud">
-          <div id="reform-title" class="corner-tl">
-            <span class="t-kicker">03 / OUTCOME</span>
-            <h2 class="t-display chapter__title">One cohesive system.</h2>
+        <!-- Layer 2: Cantilevered Concrete & Glass Studio Pavilion (Lights turn on on scroll!) -->
+        <div class="hero-plane hero-plane--studio" aria-hidden="true">
+          <picture>
+            <source media="(max-width: 760px)" srcset="assets/img/hero/l2-studio-day-s.webp" />
+            <img src="assets/img/hero/l2-studio-day.webp" alt="Cantilevered concrete and glass studio pavilion on a Shillong ridge" />
+          </picture>
+          <picture>
+            <source media="(max-width: 760px)" srcset="assets/img/hero/l2-studio-dusk-s.webp" />
+            <img class="hero-dusk" src="assets/img/hero/l2-studio-dusk.webp" alt="" />
+          </picture>
+        </div>
+
+        <!-- Layer 3: Foreground Basalt Rocks & Pine Silhouettes -->
+        <div class="hero-plane hero-plane--fg" aria-hidden="true">
+          <picture>
+            <source media="(max-width: 760px)" srcset="assets/img/hero/l3-fg-day-s.webp" />
+            <img src="assets/img/hero/l3-fg-day.webp" alt="" />
+          </picture>
+          <picture>
+            <source media="(max-width: 760px)" srcset="assets/img/hero/l3-fg-dusk-s.webp" />
+            <img class="hero-dusk" src="assets/img/hero/l3-fg-dusk.webp" alt="" />
+          </picture>
+        </div>
+
+        <div class="hero-scrim" aria-hidden="true"></div>
+
+        <!-- Restrained Editorial HUD -->
+        <div class="hero-hud">
+          <div class="hero-hud__top">
+            <span>DIGITAL AGENCY · WEBSITES · AI · STORES</span>
+            <span class="hero-hud__coords">SHILLONG · 25.57&deg; N, 91.89&deg; E</span>
           </div>
-          <div id="reform-sub" class="corner-br">
-            <p class="chapter__desc">Design, motion, and WhatsApp conversion locked into one clean launch.</p>
-          </div>
-          <div class="chapter__progress" aria-hidden="true">
-            <span class="t-kicker">03</span>
-            <div class="chapter__bar"><div id="bar-reform" class="chapter__bar-fill"></div></div>
+          <div class="hero-hud__bottom">
+            <div class="hero-hud__copy">
+              <p class="hero-hud__lead">
+                Bespoke websites, AI chatbots, and online stores built with architectural clarity and real scroll craft.
+              </p>
+              <div class="hero-hud__actions">
+                <button type="button" class="btn btn--light btn-magnetic" data-open-enquiry data-cursor="Book">Start a project</button>
+                <a class="btn-link" href="work.html" style="color:#FAF9F6;" data-cursor="Explore">View selected work</a>
+              </div>
+            </div>
+            <div class="hero-hud__time" aria-live="off">
+              <span id="hero-clock" class="hero-hud__clock">14:15</span>
+              <span id="hero-phase" class="hero-hud__phase">OVERCAST DAY · SHILLONG</span>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 5. Featured Clients & Proof -->
-    <section id="clients" class="section clients-section">
-      <svg class="clients-watermark" viewBox="390 78 106 106" aria-hidden="true">
-        <polygon points="397,176 412,176 443.4,114 443.4,84" fill="currentColor" />
-        <polygon points="442.8,84 442.8,114 474,176 489,176" fill="currentColor" />
-        <circle cx="443" cy="158" r="9.5" fill="currentColor" />
-      </svg>
+    <!-- 2. Duo Studio Kinetic va• Logo Anchor -->
+    <section id="studio-anchor" class="section anchor-section">
       <div class="container">
-        <span class="t-kicker">TRUSTED LOCALLY</span>
+        <span class="t-kicker">AN INDEPENDENT DIGITAL AGENCY</span>
+        <h2 class="t-display anchor-title">A studio for building growth</h2>
+        <div class="anchor-stage">
+          <svg id="anchor-left" class="anchor-half" viewBox="360 78 90 104" aria-hidden="true">
+            <polygon points="366,84 381,84 412.4,146 412.4,176" fill="currentColor" />
+            <polygon points="412,146 412,176 443.4,114 443.4,84" fill="currentColor" />
+          </svg>
+          <div class="anchor-photo">
+            <img src="assets/img/studio-anchor.webp" alt="Sunlit architectural studio workbench with laptop, cotton sketchbook, and espresso cup" loading="lazy" decoding="async" />
+          </div>
+          <svg id="anchor-right" class="anchor-half" viewBox="436 78 60 104" aria-hidden="true">
+            <polygon points="442.8,84 442.8,114 474,176 489,176" fill="currentColor" />
+            <circle cx="443" cy="158" r="9.5" fill="currentColor" />
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Duo Selected Work -->
+    <section id="selected-work" class="section">
+      <div class="container">
+        <span class="t-kicker">SELECTED WORK</span>
+        <h2 class="t-display" style="font-size: clamp(2.8rem, 6.2vw, 5.6rem); margin-top: 10px;">Recent client launches.</h2>
+        <div id="work-teaser" class="work-teaser-grid"></div>
+        <div class="all-work-cta">
+          <a class="all-work-link" href="work.html" data-cursor="All">ALL WORK<sup>06</sup></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Duo Manifesto & Proof -->
+    <section id="about-teaser" class="section manifesto-section">
+      <div class="container">
+        <span class="t-kicker">THE APPROACH</span>
         <p id="manifesto-text" class="manifesto">
-          Great local businesses deserve digital flagships that look credible in seconds, load effortlessly on every phone, and bring real customers through the door.
+          A local business should be easy to trust and hard to forget. We pair sharp design with intelligent automation so every visit turns into a real customer enquiry.
         </p>
+
+        <div class="duo-cols">
+          <div>
+            <div class="duo-col__head"><span class="sq-bullet" aria-hidden="true"></span><span>WHAT WE BUILD</span></div>
+            <p class="duo-col__body">Fast, tactile websites, 24/7 WhatsApp &amp; web AI chatbots, and mobile-first online stores tailored from scratch around your real brand.</p>
+            <a class="btn-link" href="about.html" data-cursor="Studio">Meet novark</a>
+          </div>
+          <div>
+            <div class="duo-col__head"><span class="sq-bullet" aria-hidden="true"></span><span>WHO WE BUILD FOR</span></div>
+            <p class="duo-col__body">Bakeries, studios, boutiques, restaurants, conferences, and local retail founders across Shillong &amp; beyond ready to outgrow generic templates.</p>
+            <button type="button" class="btn-link" data-open-enquiry data-cursor="Book">Book a discovery call</button>
+          </div>
+        </div>
 
         <div class="proof-grid">
           <div class="proof-item">
@@ -239,73 +242,69 @@
           </div>
           <div class="proof-item">
             <div class="proof-num"><span data-count-to="3">3</span><span class="accent">.</span></div>
-            <p class="proof-label">Focused disciplines: Web, AI &amp; Stores</p>
+            <p class="proof-label">Core systems: Web, AI &amp; Stores</p>
           </div>
           <div class="proof-item">
-            <div class="proof-num"><span data-count-to="60">60</span><span class="accent">fps</span></div>
-            <p class="proof-label">Motion engineered for mobile first</p>
+            <div class="proof-num"><span data-count-to="60">60</span><span class="accent">FPS</span></div>
+            <p class="proof-label">Engineered for smooth mobile scroll</p>
           </div>
           <div class="proof-item">
             <div class="proof-num">1<span class="accent">:</span>1</div>
-            <p class="proof-label">Direct studio workflow across Shillong &amp; beyond</p>
+            <p class="proof-label">Direct founder collaboration</p>
           </div>
         </div>
-
-        <div class="client-wall__head">
-          <span class="t-kicker">FEATURED CLIENT ROSTER</span>
-          <span class="t-kicker">HOVER TO INSPECT · SCOPE</span>
-        </div>
-        <div id="client-roster" aria-label="Featured clients"></div>
       </div>
     </section>
 
-    <!-- 6. Services (Full-Width Bands + 4-Layer Parallax) -->
+    <!-- 5. Duo Full-Bleed Alternating Services Bands -->
     <section id="services" class="section services-section">
       <div class="container services-head">
-        <span class="t-kicker">CAPABILITIES</span>
-        <h2 class="t-display" style="font-size: clamp(2.6rem, 5.6vw, 5rem); margin-top: 12px;">Three ways we help you grow.</h2>
+        <div>
+          <span class="t-kicker">CAPABILITIES</span>
+          <h2 class="t-display services-head__title" style="margin-top: 8px;">Services</h2>
+        </div>
+        <p style="max-width:36ch;color:var(--ink-muted);margin:0;">Three focused disciplines designed to capture attention and convert it cleanly on WhatsApp and checkout.</p>
       </div>
       <div id="services-list"></div>
     </section>
 
-    <!-- 7. Process (4 Steps + SVG Line Draw) -->
-    <section id="process" class="section process-section">
+    <!-- 6. Duo Outlined va• Process & Numbered Client Roster -->
+    <section id="clients" class="section clients-section">
+      <svg class="clients-outline-va" viewBox="355 72 146 116" aria-hidden="true">
+        <polygon points="366,84 381,84 412.4,146 412.4,176" fill="none" stroke="currentColor" stroke-width="1.2" />
+        <polygon points="412,146 412,176 443.4,114 443.4,84" fill="none" stroke="currentColor" stroke-width="1.2" />
+        <polygon points="442.8,84 442.8,114 474,176 489,176" fill="none" stroke="currentColor" stroke-width="1.2" />
+        <circle cx="443" cy="158" r="9.5" fill="none" stroke="currentColor" stroke-width="1.2" />
+      </svg>
+
       <div class="container">
         <span class="t-kicker">HOW A PROJECT WORKS</span>
-        <h2 class="t-display" style="font-size: clamp(2.4rem, 4.8vw, 4.4rem); margin-top: 12px;">Four quiet steps from brief to launch.</h2>
-        <div class="process-wrap">
+        <h2 class="t-display" style="font-size: clamp(2.6rem, 5.4vw, 4.8rem); margin-top: 10px;">Four steps from brief to launch.</h2>
+        <div id="process-wrap" class="process-wrap">
           <svg class="process-svg" viewBox="0 0 1200 44" preserveAspectRatio="none" aria-hidden="true">
-            <line x1="7" y1="22" x2="928" y2="22" stroke="rgba(17,17,16,0.14)" stroke-width="1.5" />
+            <line x1="7" y1="22" x2="928" y2="22" stroke="rgba(128,128,124,0.28)" stroke-width="1.5" />
             <path id="process-line" d="M 7 22 L 928 22" fill="none" stroke="#D94326" stroke-width="2" />
           </svg>
           <div id="process-steps" class="process-grid"></div>
         </div>
-      </div>
-    </section>
 
-    <!-- 8. Selected Work Teaser -->
-    <section id="selected-work" class="section selected-work">
-      <div class="container">
-        <span class="t-kicker">SELECTED WORK</span>
-        <h2 class="t-display" style="font-size: clamp(2.4rem, 4.8vw, 4.4rem); margin-top: 12px;">Recent launches.</h2>
-        <div id="work-teaser" class="work-teaser-grid"></div>
-        <div class="all-work-cta">
-          <a class="all-work-link" href="work.html" data-cursor="All">
-            ALL WORK<sup>06</sup>
-          </a>
+        <div class="client-wall__head">
+          <span class="t-kicker">FEATURED CLIENT ROSTER</span>
+          <span class="t-kicker">SHILLONG &amp; BEYOND · 2026</span>
         </div>
+        <div id="client-roster" aria-label="Featured clients"></div>
       </div>
     </section>
   </main>
 
-  <!-- 9. Footer -->
+  <!-- 7. Duo Obsidian Footer -->
   <footer id="footer" class="footer">
     <div class="container">
       <div class="footer__top">
         <div>
           <span class="t-kicker" style="color: var(--dark-muted);">READY WHEN YOU ARE</span>
           <h2 class="t-display footer__headline">Let&rsquo;s build what brings your next customers.</h2>
-          <button type="button" class="btn btn--light btn-magnetic" data-open-enquiry data-cursor="Chat">Start a project on WhatsApp</button>
+          <button type="button" class="btn btn--accent btn-magnetic" data-open-enquiry data-cursor="Chat">Start a conversation</button>
         </div>
         <div class="footer__contacts">
           <div>
@@ -357,7 +356,7 @@
   <!-- Mobile Floating WhatsApp Bar -->
   <div class="mobile-wa-bar" aria-label="Quick project action">
     <span style="font-size:0.8125rem;font-weight:600;">Ready to start?</span>
-    <button type="button" class="btn btn--light" style="min-height:38px;padding:0 14px;font-size:0.8125rem;" data-open-enquiry>WhatsApp novark</button>
+    <button type="button" class="btn btn--light" style="min-height:44px;padding:0 14px;font-size:0.75rem;" data-open-enquiry>WhatsApp novark</button>
   </div>
 
   <!-- WhatsApp Project Enquiry Drawer -->
@@ -367,11 +366,10 @@
       <div class="drawer__head">
         <div>
           <span class="t-kicker">PROJECT BRIEF</span>
-          <h2 id="drawer-title" class="t-display" style="font-size:2rem;margin-top:6px;">Start with novark.</h2>
+          <h2 id="drawer-title" class="t-display" style="font-size:2.4rem;margin-top:6px;">Start with novark.</h2>
         </div>
         <button type="button" class="drawer__close" data-close-enquiry aria-label="Close project brief">&times;</button>
       </div>
-
       <form id="enquiry-form" style="display:flex;flex-direction:column;gap:18px;">
         <div class="field">
           <span id="enq-service-label" class="t-kicker" style="display:block;letter-spacing:0.08em;">Service needed</span>

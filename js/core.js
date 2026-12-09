@@ -1,6 +1,6 @@
 /**
- * novark — Shared UI, Lenis/GSAP bootstrap, Nav, Enquiry Drawer,
- * Page Transitions, Custom Cursor, Magnetic CTAs & Motion Switch.
+ * novark v2 — Shared UI, AM/PM Theme Switch, Lenis/GSAP Bootstrap,
+ * Duo Full-Screen Menu, WhatsApp Enquiry Drawer, Page Transitions & Motion Switch.
  */
 import { NOVARK_CONFIG } from "./data.js";
 
@@ -11,6 +11,7 @@ export const state = {
   motionOff: document.documentElement.classList.contains("motion-off"),
   lenis: null,
   lastScrollY: window.scrollY || 0,
+  fromTransition: false,
 };
 
 export function setBackgroundInert(inert) {
@@ -18,6 +19,9 @@ export function setBackgroundInert(inert) {
     if (inert) el.setAttribute("inert", "");
     else el.removeAttribute("inert");
   });
+  if (inert) {
+    document.getElementById("cursor")?.classList.remove("is-active", "has-label");
+  }
 }
 
 export function trapFocusIn(container, onEscape) {
@@ -55,17 +59,20 @@ export function trapFocusIn(container, onEscape) {
 export function initViewportCache(onResize) {
   let lastW = state.vw;
   let lastH = state.vh;
-  window.addEventListener("resize", () => {
-    const nw = window.innerWidth;
-    const nh = window.innerHeight;
-    // Ignore touch browser address-bar height changes < 160px
-    if (state.isTouch && nw === lastW && Math.abs(nh - lastH) < 160) return;
-    lastW = nw;
-    lastH = nh;
-    state.vw = nw;
-    state.vh = nh;
-    if (typeof onResize === "function") onResize(nw, nh);
-  }, { passive: true });
+  window.addEventListener(
+    "resize",
+    () => {
+      const nw = window.innerWidth;
+      const nh = window.innerHeight;
+      if (state.isTouch && nw === lastW && Math.abs(nh - lastH) < 160) return;
+      lastW = nw;
+      lastH = nh;
+      state.vw = nw;
+      state.vh = nh;
+      if (typeof onResize === "function") onResize(nw, nh);
+    },
+    { passive: true }
+  );
 }
 
 export function initSmoothScroll() {
@@ -73,7 +80,6 @@ export function initSmoothScroll() {
   const ScrollTrigger = window.ScrollTrigger;
   if (gsap && ScrollTrigger) {
     gsap.registerPlugin(ScrollTrigger);
-    if (window.MotionPathPlugin) gsap.registerPlugin(window.MotionPathPlugin);
     ScrollTrigger.config({ ignoreMobileResize: true });
   }
 
@@ -87,9 +93,7 @@ export function initSmoothScroll() {
     state.lenis = lenis;
     if (ScrollTrigger) lenis.on("scroll", ScrollTrigger.update);
     if (gsap) {
-      gsap.ticker.add((time) => {
-        lenis.raf(time * 1000);
-      });
+      gsap.ticker.add((time) => lenis.raf(time * 1000));
       gsap.ticker.lagSmoothing(0);
     } else {
       const raf = (t) => {
@@ -100,6 +104,30 @@ export function initSmoothScroll() {
     }
   }
   return state.lenis;
+}
+
+export function initThemeToggle() {
+  const btns = document.querySelectorAll("[data-theme-toggle]");
+  const renderState = () => {
+    const isPm = document.documentElement.classList.contains("theme-pm");
+    btns.forEach((b) => {
+      b.setAttribute("aria-pressed", String(isPm));
+      const am = b.querySelector("[data-theme-am]");
+      const pm = b.querySelector("[data-theme-pm]");
+      if (am) am.classList.toggle("active", !isPm);
+      if (pm) pm.classList.toggle("active", isPm);
+    });
+  };
+  renderState();
+
+  btns.forEach((b) => {
+    b.addEventListener("click", () => {
+      const nextPm = !document.documentElement.classList.contains("theme-pm");
+      document.documentElement.classList.toggle("theme-pm", nextPm);
+      localStorage.setItem("novark_theme", nextPm ? "pm" : "am");
+      renderState();
+    });
+  });
 }
 
 export function initNav() {
@@ -120,9 +148,9 @@ export function initNav() {
   const updateNav = (y) => {
     nav.classList.toggle("is-solid", y > 60);
     const drawerOpen = document.body.classList.contains("is-overlay-open");
-    if (!drawerOpen && y > 140 && y > state.lastScrollY + 4) {
+    if (!drawerOpen && y > 160 && y > state.lastScrollY + 4) {
       nav.classList.add("is-hidden");
-    } else if (y < state.lastScrollY - 4 || y <= 140) {
+    } else if (y < state.lastScrollY - 4 || y <= 160) {
       nav.classList.remove("is-hidden");
     }
     state.lastScrollY = y;
@@ -140,7 +168,7 @@ export function initNav() {
   window.addEventListener("pageshow", syncNav);
   setTimeout(syncNav, 80);
 
-  // Mobile Menu Drawer
+  // Duo Full-Screen Menu Overlay
   const menuBtn = document.querySelector("[data-menu-toggle]");
   const menuDrawer = document.getElementById("mobile-drawer");
   const menuClose = document.querySelector("[data-menu-close]");
@@ -188,7 +216,6 @@ export function initEnquiryDrawer() {
   const statusEl = drawer.querySelector("#enq-status");
   let lastTrigger = null;
 
-  // Set local tomorrow date as min (never toISOString)
   if (dateInput) {
     const now = new Date();
     const tomorrow = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
@@ -218,7 +245,7 @@ export function initEnquiryDrawer() {
     lastTrigger = insideMobile
       ? document.querySelector("[data-menu-toggle]")
       : insideModal
-        ? (document.querySelector("[data-view-btn].is-active") || document.querySelector(".nav__cta"))
+        ? (document.querySelector("[data-view-btn].is-active") || document.querySelector(".nav__cta") || document.querySelector("[data-menu-toggle]"))
         : (triggerEl || document.activeElement);
     if (preselectedService) selectService(preselectedService);
     drawer.hidden = false;
@@ -256,21 +283,19 @@ export function initEnquiryDrawer() {
     const biz = (drawer.querySelector("#enq-biz")?.value || "").trim();
     const dateVal = (dateInput?.value || "").trim();
     const notes = (drawer.querySelector("#enq-notes")?.value || "").trim();
-    const lines = [
+    return [
       `Hi novark, I'd like to discuss a ${service} project.`,
       name ? `Name: ${name}` : null,
       biz ? `Business: ${biz}` : null,
       dateVal ? `Target launch / call date: ${dateVal}` : null,
       notes ? `Brief: ${notes}` : null,
-    ].filter(Boolean);
-    return lines.join("\n");
+    ].filter(Boolean).join("\n");
   };
 
   if (form) {
     form.addEventListener("submit", (e) => {
       e.preventDefault();
-      const msg = buildMessage();
-      const url = `https://wa.me/${NOVARK_CONFIG.whatsappDigits}?text=${encodeURIComponent(msg)}`;
+      const url = `https://wa.me/${NOVARK_CONFIG.whatsappDigits}?text=${encodeURIComponent(buildMessage())}`;
       window.open(url, "_blank", "noopener,noreferrer");
       if (statusEl) statusEl.textContent = "Opening WhatsApp with your project brief...";
     });
@@ -278,9 +303,8 @@ export function initEnquiryDrawer() {
 
   if (copyBtn) {
     copyBtn.addEventListener("click", async () => {
-      const msg = buildMessage();
       try {
-        await navigator.clipboard.writeText(msg);
+        await navigator.clipboard.writeText(buildMessage());
         if (statusEl) statusEl.textContent = `Brief copied. Message us on ${NOVARK_CONFIG.whatsappDisplay}.`;
       } catch {
         if (statusEl) statusEl.textContent = `WhatsApp: ${NOVARK_CONFIG.whatsappDisplay}`;
@@ -294,6 +318,7 @@ export function initPageTransitions() {
   if (!wipe) return;
 
   const fromTransition = sessionStorage.getItem("novark_wipe") === "1";
+  state.fromTransition = fromTransition;
   if (fromTransition) {
     sessionStorage.removeItem("novark_wipe");
     if (window.gsap && !state.motionOff) {
@@ -302,9 +327,7 @@ export function initPageTransitions() {
         yPercent: -100,
         duration: 0.55,
         ease: "expo.out",
-        onComplete: () => {
-          wipe.style.display = "none";
-        },
+        onComplete: () => { wipe.style.display = "none"; },
       });
     } else {
       wipe.style.display = "none";
@@ -321,7 +344,6 @@ export function initPageTransitions() {
     if (!href || href.startsWith("#") || href.startsWith("http") || href.startsWith("mailto:") || href.startsWith("tel:")) return;
     if (link.target === "_blank") return;
 
-    // Resolve internal page links (index.html, work.html, about.html)
     const targetPath = href.split("#")[0];
     const currentFile = (location.pathname.split("/").pop() || "index.html");
     if (!targetPath || targetPath === currentFile) return;
@@ -334,14 +356,7 @@ export function initPageTransitions() {
       window.gsap.fromTo(
         wipe,
         { yPercent: 100 },
-        {
-          yPercent: 0,
-          duration: 0.42,
-          ease: "expo.inOut",
-          onComplete: () => {
-            window.location.href = href;
-          },
-        }
+        { yPercent: 0, duration: 0.42, ease: "expo.inOut", onComplete: () => { window.location.href = href; } }
       );
     } else {
       window.location.href = href;
@@ -353,24 +368,17 @@ export function initCursorAndMagnetics() {
   if (state.isTouch || state.motionOff) return;
   const gsap = window.gsap;
 
-  // Custom cursor: start hidden until first pointermove
   const cursor = document.getElementById("cursor");
   if (cursor && gsap) {
     const labelEl = cursor.querySelector(".cursor__label");
-    let visible = false;
-    let tx = -100;
-    let ty = -100;
-    let cx = -100;
-    let cy = -100;
+    let visible = false, tx = -100, ty = -100, cx = -100, cy = -100;
 
     window.addEventListener("pointermove", (e) => {
       if (e.pointerType === "touch") return;
       tx = e.clientX;
       ty = e.clientY;
       if (!visible) {
-        visible = true;
-        cx = tx;
-        cy = ty;
+        visible = true; cx = tx; cy = ty;
         cursor.classList.add("is-visible");
       }
       const hoverTarget = e.target.closest("[data-cursor], a, button");
@@ -398,7 +406,6 @@ export function initCursorAndMagnetics() {
     });
   }
 
-  // Magnetic CTAs
   document.querySelectorAll(".btn-magnetic").forEach((btn) => {
     btn.addEventListener("pointermove", (e) => {
       if (e.pointerType === "touch") return;
@@ -407,9 +414,7 @@ export function initCursorAndMagnetics() {
       const dy = ((e.clientY - r.top) / r.height - 0.5) * 14;
       btn.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
     });
-    btn.addEventListener("pointerleave", () => {
-      btn.style.transform = "";
-    });
+    btn.addEventListener("pointerleave", () => { btn.style.transform = ""; });
   });
 }
 
@@ -432,41 +437,45 @@ export function initMotionSwitch() {
       localStorage.setItem("novark_motion", nextOff ? "off" : "on");
       document.documentElement.classList.toggle("motion-off", nextOff);
       updateUI();
-      // Clean reload ensures ScrollTriggers, Lenis, and WebGL initialize/teardown cleanly
       window.location.reload();
     });
   });
 }
 
 export function initFooterMotion() {
-  const wordmark = document.querySelector(".footer__wordmark");
-  if (!wordmark || !window.gsap || !window.ScrollTrigger || state.motionOff) return;
-  window.gsap.from(wordmark, {
-    yPercent: 32,
-    opacity: 0,
-    duration: 0.95,
-    ease: "expo.out",
-    scrollTrigger: {
-      trigger: ".footer",
-      start: "top 75%",
-      once: true,
-    },
-  });
+  const gsap = window.gsap;
+  const ScrollTrigger = window.ScrollTrigger;
+  if (gsap && ScrollTrigger && !state.motionOff) {
+    const wordmark = document.querySelector(".footer__wordmark");
+    if (wordmark) {
+      gsap.from(wordmark, {
+        yPercent: 28, opacity: 0, duration: 0.9, ease: "expo.out",
+        scrollTrigger: { trigger: ".footer", start: "top 75%", once: true },
+      });
+    }
+  }
+
   const waBar = document.querySelector(".mobile-wa-bar");
   const footer = document.querySelector(".footer");
-  if (waBar && footer && window.ScrollTrigger && !state.motionOff) {
-    window.ScrollTrigger.create({
-      trigger: footer,
-      start: "top bottom",
-      onEnter: () => waBar.classList.add("is-hidden"),
-      onLeaveBack: () => waBar.classList.remove("is-hidden"),
-    });
+  const heroEl = document.getElementById("hero");
+  if (waBar && footer) {
+    const syncWaBar = () => {
+      const y = window.scrollY || 0;
+      const pastHero = y > (heroEl ? state.vh * 0.85 : 240);
+      const footTop = footer.getBoundingClientRect().top;
+      const nearFooter = footTop < state.vh;
+      waBar.classList.toggle("is-hidden", !pastHero || nearFooter);
+    };
+    syncWaBar();
+    if (state.lenis) state.lenis.on("scroll", syncWaBar);
+    else window.addEventListener("scroll", syncWaBar, { passive: true });
   }
 }
 
 export function initShared() {
   initViewportCache();
   initSmoothScroll();
+  initThemeToggle();
   initNav();
   initEnquiryDrawer();
   initPageTransitions();

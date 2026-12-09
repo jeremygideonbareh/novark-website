@@ -6,7 +6,7 @@
   <title>Selected Work — novark Digital Agency</title>
   <meta name="description" content="Selected websites, AI chatbots, and online stores built by novark for businesses across Shillong and beyond." />
   <meta property="og:title" content="Selected Work — novark" />
-  <meta property="og:description" content="Explore real client launches in Gallery, Filmstrip, or Index List views." />
+  <meta property="og:description" content="Explore real client launches in Grid, Gallery, or List views." />
   <meta property="og:image" content="assets/img/og-cover.png" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
 
@@ -16,6 +16,7 @@
       r.classList.add("js");
       if (window.matchMedia("(pointer: coarse)").matches) r.classList.add("touch");
       if (localStorage.getItem("novark_motion") === "off") r.classList.add("motion-off");
+      if (localStorage.getItem("novark_theme") === "pm") r.classList.add("theme-pm");
     })();
   </script>
   <link rel="stylesheet" href="css/style.css" />
@@ -24,8 +25,9 @@
   <a class="skip-link" href="#main">Skip to main content</a>
 
   <div id="page-wipe" class="page-wipe" aria-hidden="true">
-    <svg viewBox="390 78 106 106">
-      <polygon points="397,176 412,176 443.4,114 443.4,84" fill="#FFFFFF" />
+    <svg viewBox="360 78 135 104">
+      <polygon points="366,84 381,84 412.4,146 412.4,176" fill="#FFFFFF" />
+      <polygon points="412,146 412,176 443.4,114 443.4,84" fill="#FFFFFF" />
       <polygon points="442.8,84 442.8,114 474,176 489,176" fill="#FFFFFF" />
       <circle cx="443" cy="158" r="9.5" fill="#D94326" />
     </svg>
@@ -38,26 +40,21 @@
   <header class="nav">
     <div class="nav__inner">
       <nav class="nav__links" aria-label="Primary navigation">
-        <a class="nav__link" href="work.html" aria-current="page">Work</a>
+        <a class="nav__link" href="work.html" aria-current="page">+ Work</a>
         <a class="nav__link" href="about.html">About</a>
       </nav>
       <a class="nav__brand" href="index.html" aria-label="novark home">
-        <svg viewBox="156 32 512 152" aria-hidden="true">
-          <defs><clipPath id="nav-k-clip-w"><rect x="594" y="84" width="110" height="92" /></clipPath></defs>
-          <path d="M 166 84 L 166 176 M 166 126 A 35 35.25 0 0 1 236 126 L 236 176" fill="none" stroke="currentColor" stroke-width="13.5" stroke-linecap="butt" stroke-linejoin="miter" />
-          <circle cx="298" cy="130" r="39.25" fill="none" stroke="currentColor" stroke-width="13.5" />
+        <svg viewBox="360 78 135 104" aria-hidden="true">
           <polygon points="366,84 381,84 412.4,146 412.4,176" fill="currentColor" />
           <polygon points="412,146 412,176 443.4,114 443.4,84" fill="currentColor" />
           <polygon points="442.8,84 442.8,114 474,176 489,176" fill="currentColor" />
           <circle cx="443" cy="158" r="9.5" fill="#D94326" />
-          <path d="M 520 84 L 520 176 M 520 124 A 30 33.25 0 0 1 568 90.75" fill="none" stroke="currentColor" stroke-width="13.5" stroke-linecap="butt" />
-          <path d="M 594 36 L 594 176" fill="none" stroke="currentColor" stroke-width="13.5" stroke-linecap="butt" />
-          <g clip-path="url(#nav-k-clip-w)">
-            <path d="M 656 80 L 598 130 L 660 180" fill="none" stroke="currentColor" stroke-width="13.5" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="8" />
-          </g>
         </svg>
       </a>
       <div class="nav__actions">
+        <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Toggle AM light or PM dark mode">
+          <span data-theme-am class="active">AM</span>/<span data-theme-pm>PM</span>
+        </button>
         <button type="button" class="btn btn--primary nav__cta btn-magnetic" data-open-enquiry data-cursor="Start">Start a project</button>
         <button type="button" class="nav__menu-btn" data-menu-toggle aria-expanded="false" aria-controls="mobile-drawer">Menu</button>
       </div>
@@ -67,12 +64,13 @@
   <div id="mobile-drawer" class="mobile-drawer" hidden>
     <div class="mobile-drawer__top">
       <span class="t-kicker" style="color: var(--dark-muted);">NOVARK STUDIO</span>
-      <button type="button" class="nav__menu-btn" style="display:inline-flex;border-color:rgba(255,255,255,0.24);" data-menu-close>Close</button>
+      <button type="button" class="nav__menu-btn" style="border-color:rgba(255,255,255,0.24);background:transparent;color:var(--dark-ink);" data-menu-close>Close</button>
     </div>
-    <nav class="mobile-drawer__nav" aria-label="Mobile navigation">
+    <nav class="mobile-drawer__nav" aria-label="Full screen menu">
       <a href="index.html">Home</a>
       <a href="work.html">Work</a>
       <a href="about.html">About</a>
+      <button type="button" data-open-enquiry>Contact</button>
     </nav>
     <div class="mobile-drawer__foot">
       <button type="button" class="btn btn--light" data-open-enquiry>Start a project on WhatsApp</button>
@@ -89,7 +87,7 @@
             <span class="split-line"><span class="split-line__inner">Selected work.</span></span>
           </h1>
           <p style="max-width:40ch;color:var(--ink-muted);margin:0;">
-            Every project below is captured live across desktop and mobile, pairing editorial clarity with measurable conversion.
+            Live client launches captured across desktop and mobile, paired with in-house AI concierge and commerce builds.
           </p>
         </div>
       </div>
@@ -104,41 +102,24 @@
           <button type="button" class="chip" data-filter="stores" aria-pressed="false">Online Stores</button>
         </div>
         <div class="chip-row" role="group" aria-label="Switch layout view">
-          <button type="button" class="chip is-active" data-view-btn="gallery" aria-pressed="true">Gallery</button>
-          <button type="button" class="chip" data-view-btn="filmstrip" aria-pressed="false">Filmstrip</button>
+          <button type="button" class="chip is-active" data-view-btn="grid" aria-pressed="true">Grid</button>
+          <button type="button" class="chip" data-view-btn="gallery" aria-pressed="false">Gallery</button>
           <button type="button" class="chip" data-view-btn="list" aria-pressed="false">List</button>
         </div>
       </div>
     </div>
 
-    <!-- View 1: Gallery -->
-    <section class="container work-view" data-view-panel="gallery" aria-label="Gallery view">
+    <!-- View 1: Duo 2-col Full-Bleed Grid -->
+    <section class="work-view" data-view-panel="grid" aria-label="Grid view">
+      <div id="view-grid" class="work-grid-duo"></div>
+    </section>
+
+    <!-- View 2: Full-Width Gallery -->
+    <section class="container work-view" data-view-panel="gallery" aria-label="Gallery view" hidden>
       <div id="view-gallery"></div>
     </section>
 
-    <!-- View 2: Filmstrip (Obys-inspired centered track + index rail) -->
-    <section class="container work-view" data-view-panel="filmstrip" aria-label="Filmstrip view" hidden>
-      <div class="filmstrip-wrap">
-        <div class="filmstrip-stage">
-          <div id="filmstrip-track" class="filmstrip-track"></div>
-        </div>
-        <div class="film-rail">
-          <div>
-            <h2 id="film-active-title" class="t-display" style="font-size:clamp(1.6rem,3vw,2.5rem);">Robert Junior Pâtisserie</h2>
-            <p id="film-active-sub" style="color:var(--ink-muted);margin:6px 0 0;max-width:52ch;"></p>
-          </div>
-          <div style="display:flex;flex-direction:column;align-items:flex-end;gap:14px;">
-            <div class="film-rail__controls">
-              <button type="button" id="film-prev" class="btn btn--ghost" aria-label="Previous project">&larr; Prev</button>
-              <button type="button" id="film-next" class="btn btn--ghost" aria-label="Next project">Next &rarr;</button>
-            </div>
-            <div id="film-rail-index" class="film-rail__index"></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- View 3: List (Duo-inspired minimal index + cursor preview) -->
+    <!-- View 3: Duo Index List + Cursor Preview -->
     <section class="container work-view" data-view-panel="list" aria-label="Index list view" hidden>
       <div class="work-list-wrap">
         <div id="work-list-rows"></div>
@@ -155,7 +136,7 @@
         <div>
           <span class="t-kicker" style="color: var(--dark-muted);">HAVE A PROJECT IN MIND?</span>
           <h2 class="t-display footer__headline">Let&rsquo;s build what brings your next customers.</h2>
-          <button type="button" class="btn btn--light btn-magnetic" data-open-enquiry data-cursor="Chat">Start a project on WhatsApp</button>
+          <button type="button" class="btn btn--accent btn-magnetic" data-open-enquiry data-cursor="Chat">Start a conversation</button>
         </div>
         <div class="footer__contacts">
           <div>
@@ -206,7 +187,7 @@
 
   <div class="mobile-wa-bar" aria-label="Quick project action">
     <span style="font-size:0.8125rem;font-weight:600;">Ready to start?</span>
-    <button type="button" class="btn btn--light" style="min-height:38px;padding:0 14px;font-size:0.8125rem;" data-open-enquiry>WhatsApp novark</button>
+    <button type="button" class="btn btn--light" style="min-height:44px;padding:0 14px;font-size:0.75rem;" data-open-enquiry>WhatsApp novark</button>
   </div>
 
   <!-- Project Inspection Modal -->
@@ -216,7 +197,7 @@
       <div class="drawer__head">
         <div>
           <span id="modal-kicker" class="t-kicker"></span>
-          <h2 id="modal-title" class="t-display" style="font-size:clamp(1.8rem,3.4vw,2.6rem);margin-top:6px;"></h2>
+          <h2 id="modal-title" class="t-display" style="font-size:clamp(2rem,3.6vw,2.8rem);margin-top:6px;"></h2>
         </div>
         <button type="button" class="drawer__close" data-close-modal aria-label="Close project preview">&times;</button>
       </div>
@@ -239,7 +220,7 @@
       <div class="drawer__head">
         <div>
           <span class="t-kicker">PROJECT BRIEF</span>
-          <h2 id="drawer-title" class="t-display" style="font-size:2rem;margin-top:6px;">Start with novark.</h2>
+          <h2 id="drawer-title" class="t-display" style="font-size:2.4rem;margin-top:6px;">Start with novark.</h2>
         </div>
         <button type="button" class="drawer__close" data-close-enquiry aria-label="Close project brief">&times;</button>
       </div>

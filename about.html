@@ -6,7 +6,7 @@
   <title>About — novark Digital Agency</title>
   <meta name="description" content="Founded by Jeremy in Shillong, novark designs and engineers bespoke websites, AI chatbots, and online stores for local businesses." />
   <meta property="og:title" content="About — novark" />
-  <meta property="og:description" content="A small independent studio with an obsessive eye for clarity, motion, and conversion." />
+  <meta property="og:description" content="A studio shaped by craft — clarity, high motion, and real customer conversion." />
   <meta property="og:image" content="assets/img/og-cover.png" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
 
@@ -16,6 +16,7 @@
       r.classList.add("js");
       if (window.matchMedia("(pointer: coarse)").matches) r.classList.add("touch");
       if (localStorage.getItem("novark_motion") === "off") r.classList.add("motion-off");
+      if (localStorage.getItem("novark_theme") === "pm") r.classList.add("theme-pm");
     })();
   </script>
 
@@ -33,8 +34,9 @@
   <a class="skip-link" href="#main">Skip to main content</a>
 
   <div id="page-wipe" class="page-wipe" aria-hidden="true">
-    <svg viewBox="390 78 106 106">
-      <polygon points="397,176 412,176 443.4,114 443.4,84" fill="#FFFFFF" />
+    <svg viewBox="360 78 135 104">
+      <polygon points="366,84 381,84 412.4,146 412.4,176" fill="#FFFFFF" />
+      <polygon points="412,146 412,176 443.4,114 443.4,84" fill="#FFFFFF" />
       <polygon points="442.8,84 442.8,114 474,176 489,176" fill="#FFFFFF" />
       <circle cx="443" cy="158" r="9.5" fill="#D94326" />
     </svg>
@@ -47,26 +49,21 @@
   <header class="nav">
     <div class="nav__inner">
       <nav class="nav__links" aria-label="Primary navigation">
-        <a class="nav__link" href="work.html">Work</a>
+        <a class="nav__link" href="work.html">+ Work</a>
         <a class="nav__link" href="about.html" aria-current="page">About</a>
       </nav>
       <a class="nav__brand" href="index.html" aria-label="novark home">
-        <svg viewBox="156 32 512 152" aria-hidden="true">
-          <defs><clipPath id="nav-k-clip-a"><rect x="594" y="84" width="110" height="92" /></clipPath></defs>
-          <path d="M 166 84 L 166 176 M 166 126 A 35 35.25 0 0 1 236 126 L 236 176" fill="none" stroke="currentColor" stroke-width="13.5" stroke-linecap="butt" stroke-linejoin="miter" />
-          <circle cx="298" cy="130" r="39.25" fill="none" stroke="currentColor" stroke-width="13.5" />
+        <svg viewBox="360 78 135 104" aria-hidden="true">
           <polygon points="366,84 381,84 412.4,146 412.4,176" fill="currentColor" />
           <polygon points="412,146 412,176 443.4,114 443.4,84" fill="currentColor" />
           <polygon points="442.8,84 442.8,114 474,176 489,176" fill="currentColor" />
           <circle cx="443" cy="158" r="9.5" fill="#D94326" />
-          <path d="M 520 84 L 520 176 M 520 124 A 30 33.25 0 0 1 568 90.75" fill="none" stroke="currentColor" stroke-width="13.5" stroke-linecap="butt" />
-          <path d="M 594 36 L 594 176" fill="none" stroke="currentColor" stroke-width="13.5" stroke-linecap="butt" />
-          <g clip-path="url(#nav-k-clip-a)">
-            <path d="M 656 80 L 598 130 L 660 180" fill="none" stroke="currentColor" stroke-width="13.5" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="8" />
-          </g>
         </svg>
       </a>
       <div class="nav__actions">
+        <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Toggle AM light or PM dark mode">
+          <span data-theme-am class="active">AM</span>/<span data-theme-pm>PM</span>
+        </button>
         <button type="button" class="btn btn--primary nav__cta btn-magnetic" data-open-enquiry data-cursor="Start">Start a project</button>
         <button type="button" class="nav__menu-btn" data-menu-toggle aria-expanded="false" aria-controls="mobile-drawer">Menu</button>
       </div>
@@ -76,12 +73,13 @@
   <div id="mobile-drawer" class="mobile-drawer" hidden>
     <div class="mobile-drawer__top">
       <span class="t-kicker" style="color: var(--dark-muted);">NOVARK STUDIO</span>
-      <button type="button" class="nav__menu-btn" style="display:inline-flex;border-color:rgba(255,255,255,0.24);" data-menu-close>Close</button>
+      <button type="button" class="nav__menu-btn" style="border-color:rgba(255,255,255,0.24);background:transparent;color:var(--dark-ink);" data-menu-close>Close</button>
     </div>
-    <nav class="mobile-drawer__nav" aria-label="Mobile navigation">
+    <nav class="mobile-drawer__nav" aria-label="Full screen menu">
       <a href="index.html">Home</a>
       <a href="work.html">Work</a>
       <a href="about.html">About</a>
+      <button type="button" data-open-enquiry>Contact</button>
     </nav>
     <div class="mobile-drawer__foot">
       <button type="button" class="btn btn--light" data-open-enquiry>Start a project on WhatsApp</button>
@@ -93,12 +91,12 @@
     <section class="container about-hero">
       <div>
         <span class="t-kicker">ABOUT THE STUDIO</span>
-        <h1 class="t-display" style="font-size:clamp(2.8rem,5.8vw,5.2rem);margin:14px 0 24px;">
-          <span class="split-line"><span class="split-line__inner">A focused agency</span></span>
-          <span class="split-line"><span class="split-line__inner">built for real craft.</span></span>
+        <h1 class="t-display" style="font-size:clamp(3.2rem,7vw,6.4rem);margin:14px 0 24px;">
+          <span class="split-line"><span class="split-line__inner">A studio shaped</span></span>
+          <span class="split-line"><span class="split-line__inner">by craft.</span></span>
         </h1>
-        <p style="font-size:1.125rem;color:var(--ink);max-width:44ch;margin:0 0 18px;">
-          Led by founder Jeremy in Shillong, novark partners directly with business owners who want websites, AI assistants, and online stores that feel unmistakable.
+        <p style="font-size:1.125rem;max-width:44ch;margin:0 0 18px;">
+          Led by founder Jeremy in Shillong, novark partners directly with business owners who want websites, AI chatbots, and online stores that feel unmistakable.
         </p>
         <p style="color:var(--ink-muted);max-width:46ch;margin:0 0 28px;">
           Originally started as Bridging Beyond, the studio evolved into novark to focus sharply on high-craft web engineering, intelligent automation, and mobile commerce.
@@ -108,17 +106,43 @@
 
       <div>
         <div id="depth-stage" class="depth-frame" data-cursor="Tilt">
-          <img id="depth-fallback" src="assets/img/about/studio.webp" alt="Daylight architectural studio desk with laptop, sketchbook, and sculpted novark mark" />
+          <img id="depth-fallback" src="assets/img/about/studio.webp" alt="Sunlit architectural studio desk with laptop, linen books, and daylight blinds" />
           <canvas id="depth-canvas" style="opacity:0;transition:opacity 0.35s ease;" aria-hidden="true"></canvas>
         </div>
-        <p class="depth-caption">Interactive studio study · move pointer or scroll to explore depth</p>
+        <p id="depth-caption" class="depth-caption">Interactive studio study · move pointer or scroll to explore depth</p>
       </div>
     </section>
 
-    <section class="section" style="border-top:1px solid var(--rule);">
+    <!-- Duo /studio Solid + Ghost va• Centerpiece -->
+    <section class="studio-centerpiece" aria-label="Studio mark">
+      <div class="container">
+        <div class="studio-trio">
+          <svg class="studio-trio__ghost" viewBox="360 78 135 104" aria-hidden="true">
+            <polygon points="366,84 381,84 412.4,146 412.4,176" fill="none" stroke="currentColor" stroke-width="1.5" />
+            <polygon points="412,146 412,176 443.4,114 443.4,84" fill="none" stroke="currentColor" stroke-width="1.5" />
+            <polygon points="442.8,84 442.8,114 474,176 489,176" fill="none" stroke="currentColor" stroke-width="1.5" />
+            <circle cx="443" cy="158" r="9.5" fill="none" stroke="currentColor" stroke-width="1.5" />
+          </svg>
+          <svg class="studio-trio__solid" viewBox="360 78 135 104" aria-hidden="true">
+            <polygon points="366,84 381,84 412.4,146 412.4,176" fill="currentColor" />
+            <polygon points="412,146 412,176 443.4,114 443.4,84" fill="currentColor" />
+            <polygon points="442.8,84 442.8,114 474,176 489,176" fill="currentColor" />
+            <circle cx="443" cy="158" r="9.5" fill="currentColor" />
+          </svg>
+          <svg class="studio-trio__ghost" viewBox="360 78 135 104" aria-hidden="true">
+            <polygon points="366,84 381,84 412.4,146 412.4,176" fill="none" stroke="currentColor" stroke-width="1.5" />
+            <polygon points="412,146 412,176 443.4,114 443.4,84" fill="none" stroke="currentColor" stroke-width="1.5" />
+            <polygon points="442.8,84 442.8,114 474,176 489,176" fill="none" stroke="currentColor" stroke-width="1.5" />
+            <circle cx="443" cy="158" r="9.5" fill="none" stroke="currentColor" stroke-width="1.5" />
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
       <div class="container">
         <span class="t-kicker">PRINCIPLES</span>
-        <h2 class="t-display" style="font-size:clamp(2.2rem,4.4vw,3.8rem);margin:12px 0 40px;">How we keep high motion calm.</h2>
+        <h2 class="t-display" style="font-size:clamp(2.4rem,5vw,4.4rem);margin:12px 0 40px;">How we keep high motion calm.</h2>
         <div class="values-grid">
           <div>
             <span class="t-kicker">01</span>
@@ -128,12 +152,12 @@
           <div>
             <span class="t-kicker">02</span>
             <h3 class="value-card__title">Motion with a job</h3>
-            <p style="color:var(--ink-muted);margin:0;">Scroll and pointer physics explain relationships, direct attention, and keep 60fps fluidity on real phones.</p>
+            <p style="color:var(--ink-muted);margin:0;">Scroll depth and pointer physics explain hierarchy, direct attention, and run effortlessly at 60fps on phones.</p>
           </div>
           <div>
             <span class="t-kicker">03</span>
             <h3 class="value-card__title">Built to convert</h3>
-            <p style="color:var(--ink-muted);margin:0;">Every button, WhatsApp brief, and checkout step is engineered to shorten the path from first visit to customer message.</p>
+            <p style="color:var(--ink-muted);margin:0;">Every button, WhatsApp brief, and checkout step is engineered to shorten the path from first visit to customer enquiry.</p>
           </div>
         </div>
       </div>
@@ -155,12 +179,23 @@
         </div>
         <div>
           <span class="t-kicker">LAUNCH FILM</span>
-          <h2 class="t-display" style="font-size:clamp(2.2rem,4.4vw,3.8rem);margin:12px 0 18px;">Websites. AI. Growth.</h2>
+          <h2 class="t-display" style="font-size:clamp(2.4rem,5vw,4.4rem);margin:12px 0 18px;">Websites. AI. Growth.</h2>
           <p style="color:var(--ink-muted);max-width:44ch;margin:0 0 28px;">
-            Our 12-second studio reel introduces the novark peak mark and the three systems we build for local businesses ready to stand out online.
+            Our 12-second studio reel introduces the novark mark and the three systems we build for local businesses ready to stand out online.
           </p>
           <a class="btn-link" href="work.html" data-cursor="Work">Explore live client work &rarr;</a>
         </div>
+      </div>
+    </section>
+
+    <!-- Duo /studio Client List -->
+    <section class="section" style="border-top:1px solid var(--rule);">
+      <div class="container">
+        <div class="client-wall__head">
+          <span class="t-kicker">FEATURED CLIENT ROSTER</span>
+          <span class="t-kicker">SHILLONG &amp; BEYOND · 2026</span>
+        </div>
+        <div id="about-client-roster" aria-label="Studio client list"></div>
       </div>
     </section>
   </main>
@@ -171,7 +206,7 @@
         <div>
           <span class="t-kicker" style="color: var(--dark-muted);">READY WHEN YOU ARE</span>
           <h2 class="t-display footer__headline">Let&rsquo;s build what brings your next customers.</h2>
-          <button type="button" class="btn btn--light btn-magnetic" data-open-enquiry data-cursor="Chat">Start a project on WhatsApp</button>
+          <button type="button" class="btn btn--accent btn-magnetic" data-open-enquiry data-cursor="Chat">Start a conversation</button>
         </div>
         <div class="footer__contacts">
           <div>
@@ -222,7 +257,7 @@
 
   <div class="mobile-wa-bar" aria-label="Quick project action">
     <span style="font-size:0.8125rem;font-weight:600;">Ready to start?</span>
-    <button type="button" class="btn btn--light" style="min-height:38px;padding:0 14px;font-size:0.8125rem;" data-open-enquiry>WhatsApp novark</button>
+    <button type="button" class="btn btn--light" style="min-height:44px;padding:0 14px;font-size:0.75rem;" data-open-enquiry>WhatsApp novark</button>
   </div>
 
   <div id="project-drawer" class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" hidden>
@@ -231,7 +266,7 @@
       <div class="drawer__head">
         <div>
           <span class="t-kicker">PROJECT BRIEF</span>
-          <h2 id="drawer-title" class="t-display" style="font-size:2rem;margin-top:6px;">Start with novark.</h2>
+          <h2 id="drawer-title" class="t-display" style="font-size:2.4rem;margin-top:6px;">Start with novark.</h2>
         </div>
         <button type="button" class="drawer__close" data-close-enquiry aria-label="Close project brief">&times;</button>
       </div>

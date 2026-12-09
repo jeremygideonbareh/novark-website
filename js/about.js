@@ -1,10 +1,26 @@
 /**
- * novark — About Page
+ * novark v2 — About Page (Duo Studio /studio recreation)
  * 2.5D WebGL Depth-Displacement Shader (studio.webp + studio-depth.png)
- * + Accessible Launch Reel controls.
+ * + Duo Solid/Ghost va• Motion + Client Roster + Launch Reel controls.
  */
 import * as THREE from "three";
 import { initShared, state } from "./core.js";
+import { CLIENT_ROSTER } from "./data.js";
+
+function renderAboutRoster() {
+  const el = document.getElementById("about-client-roster");
+  if (!el) return;
+  el.innerHTML = CLIENT_ROSTER.map(
+    (c) => `
+    <div class="client-row">
+      <span class="t-kicker">${c.num}</span>
+      <span class="client-row__name">${c.name}</span>
+      <span class="client-row__muted">${c.scope}</span>
+      <span class="client-row__muted client-row__city">${c.city}</span>
+      <span class="t-kicker client-row__year">${c.year}</span>
+    </div>`
+  ).join("");
+}
 
 async function initDepthPortrait() {
   const frame = document.getElementById("depth-stage");
@@ -12,7 +28,7 @@ async function initDepthPortrait() {
   if (!frame || !canvas || state.motionOff) return;
 
   const w = frame.clientWidth || 540;
-  const h = frame.clientHeight || 675;
+  const h = frame.clientHeight || 720;
 
   const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: false });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, state.isTouch ? 1 : 1.5));
@@ -68,8 +84,7 @@ void main() {
 }`,
   });
 
-  const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), mat);
-  scene.add(quad);
+  scene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), mat));
 
   const target = { x: 0, y: 0 };
   const cur = { x: 0, y: 0 };
@@ -92,22 +107,20 @@ void main() {
       trigger: frame,
       start: "top bottom",
       end: "bottom top",
-      onUpdate: (s) => {
-        scrollShift = (s.progress - 0.5) * 1.4;
-      },
+      onUpdate: (s) => { scrollShift = (s.progress - 0.5) * 1.4; },
     });
   }
 
   let active = true;
   if ("IntersectionObserver" in window) {
     new IntersectionObserver(
-      (entries) => {
-        active = entries[0]?.isIntersecting ?? true;
-      },
+      (entries) => { active = entries[0]?.isIntersecting ?? true; },
       { threshold: 0.05 }
     ).observe(frame);
   }
 
+  let lastRenderedX = 999;
+  let lastRenderedY = 999;
   window.addEventListener("resize", () => {
     const nw = frame.clientWidth;
     const nh = frame.clientHeight;
@@ -117,8 +130,6 @@ void main() {
     }
   });
 
-  let lastRenderedX = 999;
-  let lastRenderedY = 999;
   function loop() {
     requestAnimationFrame(loop);
     if (!active || document.documentElement.classList.contains("motion-off")) return;
@@ -179,16 +190,25 @@ function initReelPlayer() {
   }
 }
 
+renderAboutRoster();
 initShared();
+const depthCaption = document.getElementById("depth-caption");
+if (depthCaption) {
+  if (state.motionOff) depthCaption.textContent = "Architectural studio study · motion paused";
+  else if (state.isTouch) depthCaption.textContent = "Interactive studio study · scroll to explore depth";
+}
 initDepthPortrait();
 initReelPlayer();
 
 if (window.gsap && !state.motionOff) {
   window.gsap.from(".about-hero .split-line__inner", {
-    yPercent: 115,
-    duration: 0.9,
-    stagger: 0.08,
-    ease: "expo.out",
-    clearProps: "transform",
+    yPercent: 115, duration: 0.9, stagger: 0.08, ease: "expo.out", clearProps: "transform",
   });
+  if (window.ScrollTrigger) {
+    window.gsap.to(".studio-trio__ghost", {
+      x: (i) => (i === 0 ? -24 : 24),
+      ease: "none",
+      scrollTrigger: { trigger: ".studio-centerpiece", start: "top bottom", end: "bottom top", scrub: true },
+    });
+  }
 }
