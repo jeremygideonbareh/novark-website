@@ -3,7 +3,7 @@
  * Discipline filters + Grid (2-col edge-to-edge) / Gallery (desktop+mobile) / List (cursor preview)
  * + Accessible Project Inspection Modal.
  */
-import { initShared, setBackgroundInert, state, trapFocusIn } from "./core.js";
+import { initShared, state } from "./core.js";
 import { PROJECTS } from "./data.js";
 
 let currentFilter = "all";
@@ -110,61 +110,7 @@ function renderAll() {
   if (window.ScrollTrigger) window.ScrollTrigger.refresh();
 }
 
-function initModal() {
-  const modal = document.getElementById("work-modal");
-  if (!modal) return;
-  const closeBtns = modal.querySelectorAll("[data-close-modal]");
-  let lastTrigger = null;
-
-  const openModal = (projId, trigger) => {
-    const p = PROJECTS.find((item) => item.id === projId);
-    if (!p) return;
-    lastTrigger = trigger || document.activeElement;
-    modal.querySelector("#modal-kicker").textContent = `${p.num} · ${p.categoryLabel} · ${p.year}`;
-    modal.querySelector("#modal-title").textContent = p.client;
-    modal.querySelector("#modal-outcome").textContent = p.outcome;
-    modal.querySelector("#modal-desktop-img").src = p.desktopImg;
-    modal.querySelector("#modal-desktop-img").alt = `${p.client} desktop view`;
-    modal.querySelector("#modal-mobile-img").src = p.mobileImg;
-    modal.querySelector("#modal-mobile-img").alt = `${p.client} mobile view`;
-
-    const liveLink = modal.querySelector("#modal-live-link");
-    if (p.liveUrl) {
-      liveLink.hidden = false;
-      liveLink.href = p.liveUrl;
-    } else {
-      liveLink.hidden = true;
-    }
-    const enqBtn = modal.querySelector("#modal-enq-btn");
-    if (enqBtn) enqBtn.dataset.service = p.categoryLabel;
-
-    modal.hidden = false;
-    document.body.classList.add("is-overlay-open");
-    setBackgroundInert(true);
-    if (state.lenis) state.lenis.stop();
-    modal.querySelector("[data-close-modal]")?.focus();
-  };
-
-  const closeModal = () => {
-    modal.hidden = true;
-    document.body.classList.remove("is-overlay-open");
-    setBackgroundInert(false);
-    if (state.lenis) state.lenis.start();
-    if (lastTrigger && typeof lastTrigger.focus === "function") lastTrigger.focus();
-  };
-
-  document.addEventListener("click", (e) => {
-    const btn = e.target.closest("[data-inspect]");
-    if (!btn) return;
-    openModal(btn.dataset.inspect, btn);
-  });
-
-  closeBtns.forEach((b) => b.addEventListener("click", closeModal));
-  trapFocusIn(modal, closeModal);
-}
-
 function initControls() {
-  // Deep-link hash support (e.g. work.html#robert-junior opens Gallery right on that project)
   if (location.hash && PROJECTS.some((p) => `#${p.id}` === location.hash)) {
     currentView = "gallery";
     document.querySelectorAll("[data-view-btn]").forEach((b) => {
@@ -206,7 +152,6 @@ function initControls() {
 renderAll();
 initControls();
 initShared();
-initModal();
 
 if (window.gsap && !state.motionOff) {
   window.gsap.from(".page-head .split-line__inner", {

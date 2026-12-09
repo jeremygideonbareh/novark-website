@@ -9,7 +9,7 @@ import { SERVICES, PROCESS_STEPS, CLIENT_ROSTER, PROJECTS } from "./data.js";
 function renderDynamicSections() {
   const useSmall = state.isTouch || state.vw < 760;
 
-  // 1. Selected Work (Duo asymmetric 2-col staggered layout of 4 live sites)
+  // 1. Selected Work (clicking opens Interactive PC & Mobile Device Viewer)
   const teaserEl = document.getElementById("work-teaser");
   if (teaserEl) {
     const featured = PROJECTS.filter((p) => p.featured).slice(0, 4);
@@ -17,41 +17,45 @@ function renderDynamicSections() {
       .map(
         (p) => `
       <article class="teaser-card">
-        <a href="work.html#${p.id}" data-cursor="View">
+        <button type="button" class="teaser-card__btn" data-inspect="${p.id}" data-cursor="PC / Mobile" aria-label="Inspect ${p.client} in PC and Mobile viewer">
           <div class="teaser-card__media" data-clip-reveal>
             <img src="${useSmall ? p.desktopImgS : p.desktopImg}" alt="${p.client} — ${p.categoryLabel}" loading="lazy" decoding="async" />
           </div>
           <div class="teaser-card__foot">
             <h3 class="teaser-card__name">${p.client}</h3>
-            <span class="t-kicker">${p.categoryLabel} · ${p.year}</span>
+            <div class="teaser-card__mode">
+              <span class="teaser-card__badge">PC &middot; Mobile</span>
+              <span class="t-kicker">${p.categoryLabel} &middot; ${p.year}</span>
+            </div>
           </div>
-        </a>
+        </button>
       </article>`
       )
       .join("");
   }
 
-  // 2. Services (Duo full-bleed alternating Stone / Vermilion horizontal bands)
+  // 2. Services (Duo full-bleed alternating Stone / Vermilion stacking bands + interactive deliverables)
   const servicesEl = document.getElementById("services-list");
   if (servicesEl) {
-    servicesEl.innerHTML = SERVICES.map((s) => {
+    servicesEl.innerHTML = SERVICES.map((s, idx) => {
       const bandCls = s.tone === "accent" ? "service-band--accent" : "service-band--stone";
       const btnCls = s.tone === "accent" ? "btn--light" : "btn--primary";
       return `
-      <article class="service-band ${bandCls}" data-service-band="${s.id}">
+      <article class="service-band ${bandCls}" style="--stack-i:${idx};" data-service-band="${s.id}">
         <div class="container service-band__grid">
           <div>
             <span class="t-kicker">${s.num} · ${s.kicker}</span>
             <h3 class="t-display service-band__title">${s.title}</h3>
             <p class="service-band__summary">${s.summary}</p>
-            <ul class="service-band__tags">
-              ${s.deliverables.map((d) => `<li>${d}</li>`).join("")}
-            </ul>
+            <div class="service-band__tags" role="group" aria-label="${s.title} focus">
+              ${s.deliverables.map((d, i) => `<button type="button" class="service-chip${i === 0 ? " is-active" : ""}" data-srv-chip="${d}" aria-pressed="${i === 0 ? "true" : "false"}">${d}</button>`).join("")}
+            </div>
+            <p class="service-band__focus">Included scope: <strong>${s.deliverables[0]}</strong></p>
             <button type="button" class="btn ${btnCls} btn-magnetic" data-open-enquiry data-service="${s.title}" data-cursor="Enquire">
               ${s.ctaLabel}
             </button>
           </div>
-          <div class="service-band__media">
+          <div class="service-band__media" data-band-clip>
             <img src="${useSmall ? s.imgS : s.img}" alt="${s.alt}" loading="lazy" decoding="async" data-band-parallax />
           </div>
         </div>
@@ -59,33 +63,46 @@ function renderDynamicSections() {
     }).join("");
   }
 
-  // 3. Process steps
+  // 3. Process steps (interactive deliverable selector + scroll line illumination)
   const processEl = document.getElementById("process-steps");
   if (processEl) {
     processEl.innerHTML = PROCESS_STEPS.map(
       (step, i) => `
-      <div class="process-step" data-process-step="${i}">
+      <button type="button" class="process-step${i === 0 ? " is-selected" : ""}" data-process-step="${i}" aria-pressed="${i === 0 ? "true" : "false"}">
         <span class="process-step__dot" aria-hidden="true"></span>
         <span class="t-kicker">${step.num}</span>
         <h3 class="process-step__title">${step.title}</h3>
         <p class="process-step__copy">${step.copy}</p>
-      </div>`
+        <span class="process-step__deliverable">${step.deliverable}</span>
+      </button>`
     ).join("");
   }
 
-  // 4. Duo Numbered Client Roster
+  // 4. Duo Numbered Client Roster (rows with live launches open PC/Mobile viewer on click + hover card)
   const rosterEl = document.getElementById("client-roster");
   if (rosterEl) {
-    rosterEl.innerHTML = CLIENT_ROSTER.map(
-      (c) => `
+    const projectMap = new Map(PROJECTS.map((p) => [p.id, p]));
+    rosterEl.innerHTML = CLIENT_ROSTER.map((c) => {
+      const proj = c.projectId ? projectMap.get(c.projectId) : null;
+      if (proj) {
+        return `
+        <button type="button" class="client-row client-row--clickable" data-inspect="${proj.id}" data-preview="${proj.desktopImgS}" data-cursor="PC / Mobile">
+          <span class="t-kicker">${c.num}</span>
+          <span class="client-row__name">${c.name}</span>
+          <span class="client-row__muted">${c.scope}</span>
+          <span class="client-row__badge">PC &middot; Mobile &rarr;</span>
+          <span class="t-kicker client-row__year">${c.year}</span>
+        </button>`;
+      }
+      return `
       <div class="client-row">
         <span class="t-kicker">${c.num}</span>
         <span class="client-row__name">${c.name}</span>
         <span class="client-row__muted">${c.scope}</span>
         <span class="client-row__muted client-row__city">${c.city}</span>
         <span class="t-kicker client-row__year">${c.year}</span>
-      </div>`
-    ).join("");
+      </div>`;
+    }).join("");
   }
 }
 
@@ -338,20 +355,61 @@ function initDuoAnimations() {
     }
   });
 
-  // 3. Scrubbed Manifesto words
+  // 3. Scrubbed Manifesto + Draw Rules + Opposing Columns + Proof Pop
+  document.querySelectorAll("[data-draw-line]").forEach((line) => {
+    gsap.fromTo(
+      line,
+      { scaleX: 0 },
+      { scaleX: 1, ease: "none", scrollTrigger: { trigger: line, start: "top 88%", end: "top 58%", scrub: true } }
+    );
+  });
+
   const manifesto = document.getElementById("manifesto-text");
   if (manifesto) {
     const words = manifesto.textContent.trim().split(/\s+/);
     manifesto.innerHTML = words.map((w) => `<span class="word">${w}</span>`).join(" ");
-    gsap.to("#manifesto-text .word", {
-      opacity: 1,
-      stagger: 0.04,
-      ease: "none",
-      scrollTrigger: { trigger: manifesto, start: "top 82%", end: "bottom 42%", scrub: true },
-    });
+    gsap.fromTo(
+      "#manifesto-text .word",
+      { opacity: 0.16, y: 12 },
+      {
+        opacity: 1,
+        y: 0,
+        stagger: 0.04,
+        ease: "none",
+        scrollTrigger: { trigger: manifesto, start: "top 84%", end: "bottom 42%", scrub: true },
+      }
+    );
   }
 
-  // 4. Proof counters
+  document.querySelectorAll("[data-col-parallax]").forEach((col) => {
+    const dir = Number(col.dataset.colParallax || 1);
+    gsap.fromTo(
+      col,
+      { y: dir * 18 },
+      { y: -dir * 18, ease: "none", scrollTrigger: { trigger: col, start: "top bottom", end: "bottom top", scrub: true } }
+    );
+    const bullet = col.querySelector(".sq-bullet");
+    if (bullet) {
+      gsap.from(bullet, {
+        scale: 0,
+        duration: 0.5,
+        ease: "back.out(2.2)",
+        scrollTrigger: { trigger: col, start: "top 84%", once: true },
+      });
+    }
+  });
+
+  // 4. Proof counters + staggered entrance
+  gsap.from(".proof-item", {
+    y: 26,
+    opacity: 0,
+    stagger: 0.08,
+    duration: 0.7,
+    ease: "expo.out",
+    clearProps: "transform,opacity",
+    scrollTrigger: { trigger: ".proof-grid", start: "top 86%", once: true },
+  });
+
   document.querySelectorAll("[data-count-to]").forEach((el) => {
     const target = Number(el.dataset.countTo || 0);
     const suffix = el.dataset.countSuffix || "";
@@ -374,18 +432,100 @@ function initDuoAnimations() {
     });
   });
 
-  // 5. Full-bleed Services band image parallax
+  // 5. Full-bleed Services stacking compression + scrubbed media clip + interactive deliverables + 3D tilt
+  const bands = Array.from(document.querySelectorAll(".service-band"));
+  bands.forEach((band, idx) => {
+    // Interactive deliverable chip selector
+    const focusEl = band.querySelector(".service-band__focus");
+    band.querySelectorAll("[data-srv-chip]").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        band.querySelectorAll("[data-srv-chip]").forEach((c) => {
+          const active = c === chip;
+          c.classList.toggle("is-active", active);
+          c.setAttribute("aria-pressed", String(active));
+        });
+        if (focusEl) focusEl.innerHTML = `Included scope: <strong>${chip.dataset.srvChip}</strong>`;
+      });
+    });
+
+    // Desktop sticky depth compression as the next card rises over it
+    if (!state.isTouch && state.vw > 980 && idx < bands.length - 1) {
+      const nextBand = bands[idx + 1];
+      gsap.to(band, {
+        scale: 0.955,
+        filter: "brightness(0.90)",
+        ease: "none",
+        scrollTrigger: { trigger: nextBand, start: "top 85%", end: "top 20%", scrub: true },
+      });
+    }
+
+    const media = band.querySelector("[data-band-clip]");
+    if (media) {
+      gsap.fromTo(
+        media,
+        { clipPath: "inset(12% 0% 12% 0%)" },
+        {
+          clipPath: "inset(0% 0% 0% 0%)",
+          ease: "none",
+          scrollTrigger: { trigger: band, start: "top 86%", end: "top 34%", scrub: true },
+        }
+      );
+      if (!state.isTouch) {
+        media.addEventListener("pointermove", (e) => {
+          const r = media.getBoundingClientRect();
+          const rx = ((e.clientY - r.top) / r.height - 0.5) * -5;
+          const ry = ((e.clientX - r.left) / r.width - 0.5) * 6;
+          media.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+        });
+        media.addEventListener("pointerleave", () => {
+          media.style.transform = "";
+        });
+      }
+    }
+  });
+
   document.querySelectorAll("[data-band-parallax]").forEach((img) => {
     gsap.fromTo(
       img,
-      { yPercent: -7 },
-      { yPercent: 7, ease: "none", scrollTrigger: { trigger: img.parentElement, start: "top bottom", end: "bottom top", scrub: true } }
+      { yPercent: -8, scale: 1.08 },
+      { yPercent: 8, scale: 1.0, ease: "none", scrollTrigger: { trigger: img.parentElement, start: "top bottom", end: "bottom top", scrub: true } }
     );
   });
 
-  // 6. Process SVG line-draw + dot illumination
+  // 6. Scroll-drawn Outlined va• + Interactive Process + Client Hover Preview
+  const vaOutline = document.querySelector(".clients-outline-va");
+  if (vaOutline) {
+    vaOutline.querySelectorAll("polygon, circle").forEach((shape) => {
+      if (typeof shape.getTotalLength === "function") {
+        const len = shape.getTotalLength();
+        shape.style.strokeDasharray = `${len}`;
+        shape.style.strokeDashoffset = `${len}`;
+        gsap.to(shape, {
+          strokeDashoffset: 0,
+          ease: "none",
+          scrollTrigger: { trigger: ".clients-section", start: "top 82%", end: "center 40%", scrub: true },
+        });
+      }
+    });
+    gsap.fromTo(
+      vaOutline,
+      { y: 40 },
+      { y: -40, ease: "none", scrollTrigger: { trigger: ".clients-section", start: "top bottom", end: "bottom top", scrub: true } }
+    );
+  }
+
   const processLine = document.getElementById("process-line");
   const processSteps = document.querySelectorAll("[data-process-step]");
+  processSteps.forEach((step) => {
+    step.addEventListener("click", () => {
+      processSteps.forEach((s) => {
+        const active = s === step;
+        s.classList.toggle("is-selected", active);
+        s.setAttribute("aria-pressed", String(active));
+      });
+    });
+  });
+
   if (processLine) {
     const len = processLine.getTotalLength();
     processLine.style.strokeDasharray = `${len}`;
@@ -404,6 +544,34 @@ function initDuoAnimations() {
     });
   } else {
     processSteps.forEach((step) => step.classList.add("is-lit"));
+  }
+
+  // Client rows staggered entrance + floating tilted preview on fine pointers
+  gsap.from("#client-roster .client-row", {
+    y: 22,
+    opacity: 0,
+    stagger: 0.045,
+    duration: 0.6,
+    ease: "expo.out",
+    clearProps: "transform,opacity",
+    scrollTrigger: { trigger: "#client-roster", start: "top 86%", once: true },
+  });
+
+  const hoverCard = document.getElementById("client-hover-preview");
+  const hoverImg = hoverCard?.querySelector("img");
+  if (hoverCard && hoverImg && !state.isTouch) {
+    document.querySelectorAll("#client-roster [data-preview]").forEach((row) => {
+      row.addEventListener("pointerenter", () => {
+        hoverImg.src = row.dataset.preview;
+        hoverCard.classList.add("is-visible");
+      });
+      row.addEventListener("pointermove", (e) => {
+        hoverCard.style.transform = `translate3d(${(e.clientX + 24).toFixed(1)}px, ${(e.clientY - 110).toFixed(1)}px, 0)`;
+      });
+      row.addEventListener("pointerleave", () => {
+        hoverCard.classList.remove("is-visible");
+      });
+    });
   }
 
   ScrollTrigger.refresh();

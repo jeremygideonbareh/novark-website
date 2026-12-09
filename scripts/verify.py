@@ -194,7 +194,25 @@ async def main():
         pages_shots.append(("Home: PM Dark Mode", fp))
         await page.evaluate("localStorage.setItem('novark_theme', 'am')")
 
-        # Work page (Grid / Gallery / Modal / List)
+        # Interactive PC / Mobile Device Viewer test right from Home Selected Work!
+        await page.evaluate("document.querySelector('#work-teaser [data-inspect]')?.scrollIntoView({block: 'center'})")
+        await page.wait_for_timeout(300)
+        await page.click("#work-teaser [data-inspect='savor-by-dee']")
+        await page.wait_for_timeout(450)
+        home_viewer_pc = await page.evaluate("!document.getElementById('site-viewer')?.hidden")
+        fp = SHOTS / "d_home_viewer_pc.png"
+        await page.screenshot(path=str(fp))
+        pages_shots.append(("Home: Viewer (PC)", fp))
+
+        await page.click("[data-viewer-mode='mobile']")
+        await page.wait_for_timeout(400)
+        fp = SHOTS / "d_home_viewer_mob.png"
+        await page.screenshot(path=str(fp))
+        pages_shots.append(("Home: Viewer (Mobile)", fp))
+        await page.keyboard.press("Escape")
+        await page.wait_for_timeout(180)
+
+        # Work page (Grid / Gallery / Viewer Both / List)
         await page.goto(f"{base}/work.html", wait_until="networkidle")
         await page.wait_for_timeout(400)
         fp = SHOTS / "d_work_grid.png"
@@ -208,11 +226,13 @@ async def main():
         pages_shots.append(("Work: Gallery", fp))
 
         await page.click("#view-gallery [data-inspect='robert-junior']")
-        await page.wait_for_timeout(250)
-        modal_open = await page.evaluate("!document.getElementById('work-modal').hidden")
+        await page.wait_for_timeout(450)
+        await page.click("[data-viewer-mode='both']")
+        await page.wait_for_timeout(400)
+        modal_open = await page.evaluate("!document.getElementById('site-viewer').hidden") and home_viewer_pc
         fp = SHOTS / "d_work_modal.png"
         await page.screenshot(path=str(fp))
-        pages_shots.append(("Work: Inspect Modal", fp))
+        pages_shots.append(("Work: Viewer (Both)", fp))
         await page.keyboard.press("Escape")
         await page.wait_for_timeout(180)
 

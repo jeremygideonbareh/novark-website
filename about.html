@@ -211,11 +211,17 @@
         <div class="footer__contacts">
           <div>
             <div class="footer__contact-label">WhatsApp</div>
-            <a class="footer__contact-val" href="https://wa.me/919233485873" target="_blank" rel="noopener">+91 92334 85873</a>
+            <div class="footer__contact-row">
+              <a class="footer__contact-val" href="https://wa.me/919233485873" target="_blank" rel="noopener">+91 92334 85873</a>
+              <button type="button" class="copy-pill" data-copy-text="+91 92334 85873" aria-label="Copy WhatsApp number">Copy</button>
+            </div>
           </div>
           <div>
             <div class="footer__contact-label">Email</div>
-            <a class="footer__contact-val" href="mailto:hello@novark.studio">hello@novark.studio</a>
+            <div class="footer__contact-row">
+              <a class="footer__contact-val" href="mailto:hello@novark.studio">hello@novark.studio</a>
+              <button type="button" class="copy-pill" data-copy-text="hello@novark.studio" aria-label="Copy email">Copy</button>
+            </div>
           </div>
           <div>
             <div class="footer__contact-label">Instagram</div>
@@ -227,6 +233,16 @@
           </div>
         </div>
       </div>
+
+      <button type="button" class="footer-lockup" data-open-enquiry data-cursor="Start" aria-label="Start a project with novark">
+        <svg class="footer-lockup__mark" viewBox="360 78 135 104" aria-hidden="true">
+          <polygon points="366,84 381,84 412.4,146 412.4,176" fill="currentColor" />
+          <polygon points="412,146 412,176 443.4,114 443.4,84" fill="currentColor" />
+          <polygon points="442.8,84 442.8,114 474,176 489,176" fill="currentColor" />
+          <circle cx="443" cy="158" r="9.5" fill="#D94326" />
+        </svg>
+        <span class="footer-lockup__ribbon">Start a conversation &rarr;</span>
+      </button>
 
       <div class="footer__wordmark-wrap">
         <svg class="footer__wordmark" viewBox="156 32 512 152" role="img" aria-label="novark">

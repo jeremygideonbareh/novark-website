@@ -2,7 +2,7 @@
  * novark v2 — Shared UI, AM/PM Theme Switch, Lenis/GSAP Bootstrap,
  * Duo Full-Screen Menu, WhatsApp Enquiry Drawer, Page Transitions & Motion Switch.
  */
-import { NOVARK_CONFIG } from "./data.js";
+import { NOVARK_CONFIG, PROJECTS } from "./data.js";
 
 export const state = {
   vw: window.innerWidth,
@@ -442,16 +442,260 @@ export function initMotionSwitch() {
   });
 }
 
+export function initCopyChips() {
+  document.querySelectorAll("[data-copy-text]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const text = btn.dataset.copyText || "";
+      const pill = btn.querySelector(".copy-pill");
+      try {
+        await navigator.clipboard.writeText(text);
+        if (pill) {
+          pill.textContent = "Copied ✓";
+          pill.classList.add("is-copied");
+          setTimeout(() => {
+            pill.textContent = "Copy";
+            pill.classList.remove("is-copied");
+          }, 2000);
+        }
+      } catch {
+        if (pill) pill.textContent = text;
+      }
+    });
+  });
+}
+
+export function initTextRollLinks() {
+  if (state.motionOff || state.isTouch) return;
+  document.querySelectorAll(".btn-link").forEach((el) => {
+    if (el.querySelector(".roll") || el.children.length > 0) return;
+    const label = el.textContent.trim();
+    if (!label) return;
+    el.innerHTML = `<span class="roll"><span class="roll__a">${label}</span><span class="roll__b" aria-hidden="true">${label}</span></span>`;
+  });
+}
+
+export function initSiteViewer() {
+  if (!PROJECTS.length) return;
+  let modal = document.getElementById("site-viewer");
+  if (!modal) {
+    modal = document.createElement("div");
+    modal.id = "site-viewer";
+    modal.className = "modal viewer";
+    modal.setAttribute("role", "dialog");
+    modal.setAttribute("aria-modal", "true");
+    modal.setAttribute("aria-labelledby", "viewer-title");
+    modal.hidden = true;
+    modal.innerHTML = `
+      <div class="drawer__backdrop" data-close-viewer></div>
+      <div class="modal__panel viewer__panel" data-lenis-prevent>
+        <div class="viewer__bar">
+          <div>
+            <span id="viewer-kicker" class="t-kicker"></span>
+            <h2 id="viewer-title" class="t-display viewer__title"></h2>
+          </div>
+          <div class="viewer__controls">
+            <div class="chip-row" role="group" aria-label="Device preview mode">
+              <button type="button" class="chip" data-viewer-mode="pc" aria-pressed="true">PC</button>
+              <button type="button" class="chip" data-viewer-mode="mobile" aria-pressed="false">Mobile</button>
+              <button type="button" class="chip" data-viewer-mode="both" aria-pressed="false">Both</button>
+            </div>
+            <button type="button" id="viewer-source-btn" class="chip" data-viewer-source hidden>Full Scroll</button>
+            <button type="button" class="drawer__close" data-close-viewer aria-label="Close device viewer">&times;</button>
+          </div>
+        </div>
+        <p id="viewer-outcome" class="viewer__outcome"></p>
+        <div id="viewer-stage" class="viewer__stage"></div>
+        <div class="viewer__foot">
+          <div class="viewer__nav">
+            <button type="button" class="chip" data-viewer-step="-1" aria-label="Previous project">&larr; Prev</button>
+            <button type="button" class="chip" data-viewer-step="1" aria-label="Next project">Next &rarr;</button>
+          </div>
+          <div class="viewer__actions">
+            <a id="viewer-live-link" class="btn btn--primary" href="#" target="_blank" rel="noopener">Visit live site &nearr;</a>
+            <button id="viewer-enq-btn" type="button" class="btn btn--ghost" data-open-enquiry data-close-viewer>Build something like this</button>
+          </div>
+        </div>
+      </div>`;
+    document.body.appendChild(modal);
+  }
+
+  const stageEl = modal.querySelector("#viewer-stage");
+  const sourceBtn = modal.querySelector("#viewer-source-btn");
+  const modeBtns = modal.querySelectorAll("[data-viewer-mode]");
+  const liveLink = modal.querySelector("#viewer-live-link");
+  const enqBtn = modal.querySelector("#viewer-enq-btn");
+
+  let currentIdx = 0;
+  let deviceMode = state.vw <= 720 ? "mobile" : "pc";
+  let liveMode = true;
+  let lastTrigger = null;
+
+  const syncScale = () => {
+    const pcVp = stageEl.querySelector(".device-pc__viewport");
+    if (pcVp) {
+      const s = Math.min(1, (pcVp.clientWidth || 720) / 1440);
+      pcVp.style.setProperty("--pc-scale", s.toFixed(4));
+    }
+    const phVp = stageEl.querySelector(".device-phone__viewport");
+    if (phVp) {
+      const s = Math.min(1, (phVp.clientWidth || 280) / 390);
+      phVp.style.setProperty("--ph-scale", s.toFixed(4));
+    }
+  };
+
+  const renderStage = () => {
+    const p = PROJECTS[currentIdx];
+    if (!p) return;
+    modal.querySelector("#viewer-kicker").textContent = `${p.num} · ${p.categoryLabel} · ${p.year}`;
+    modal.querySelector("#viewer-title").textContent = p.client;
+    modal.querySelector("#viewer-outcome").textContent = p.outcome;
+
+    if (p.liveUrl) {
+      liveLink.hidden = false;
+      liveLink.href = p.liveUrl;
+    } else {
+      liveLink.hidden = true;
+    }
+    if (enqBtn) enqBtn.dataset.service = p.categoryLabel;
+
+    const canLive = Boolean(p.embeddable && p.liveUrl && deviceMode !== "both");
+    sourceBtn.hidden = !canLive;
+    if (canLive) {
+      sourceBtn.textContent = liveMode ? "Switch to Full Scroll" : "Switch to Live Site";
+      sourceBtn.classList.toggle("is-active", liveMode);
+      sourceBtn.setAttribute("aria-pressed", String(liveMode));
+    }
+
+    modeBtns.forEach((b) => {
+      const active = b.dataset.viewerMode === deviceMode;
+      b.classList.toggle("is-active", active);
+      b.setAttribute("aria-pressed", String(active));
+    });
+
+    const useLive = canLive && liveMode;
+    const hostLabel = p.liveUrl ? p.liveUrl.replace(/^https?:\/\//, "") : "prototype://novark.studio";
+    const pcDeskSrc = p.fullDesktopImg || p.desktopImg;
+    const phMobSrc = p.fullMobileImg || p.mobileImg;
+
+    const pcHTML = `
+      <div class="device-pc">
+        <div class="device-pc__chrome">
+          <div class="device-pc__dots" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div class="device-pc__url">${hostLabel}</div>
+          <span class="device-pc__tag">${useLive ? "LIVE INTERACTIVE" : "FULL PAGE"}</span>
+        </div>
+        <div class="device-pc__viewport">
+          ${useLive
+            ? `<iframe class="device-iframe device-iframe--pc" src="${p.liveUrl}" title="${p.client} live desktop site" loading="eager"></iframe>`
+            : `<div class="device-scroll" data-lenis-prevent><img src="${pcDeskSrc}" alt="${p.client} full desktop page" loading="lazy" /><span class="device-scroll__hint">Scroll inside PC &darr;</span></div>`
+          }
+        </div>
+      </div>`;
+
+    const phoneHTML = `
+      <div class="device-phone">
+        <div class="device-phone__notch" aria-hidden="true"></div>
+        <div class="device-phone__viewport">
+          ${useLive
+            ? `<iframe class="device-iframe device-iframe--phone" src="${p.liveUrl}" title="${p.client} live mobile site" loading="eager"></iframe>`
+            : `<div class="device-scroll" data-lenis-prevent><img src="${phMobSrc}" alt="${p.client} full mobile page" loading="lazy" /><span class="device-scroll__hint">Scroll inside phone &darr;</span></div>`
+          }
+        </div>
+        <div class="device-phone__home" aria-hidden="true"></div>
+      </div>`;
+
+    stageEl.className = `viewer__stage is-${deviceMode}`;
+    if (deviceMode === "pc") stageEl.innerHTML = pcHTML;
+    else if (deviceMode === "mobile") stageEl.innerHTML = phoneHTML;
+    else stageEl.innerHTML = pcHTML + phoneHTML;
+
+    stageEl.querySelectorAll(".device-scroll").forEach((box) => {
+      box.addEventListener("scroll", () => {
+        const hint = box.querySelector(".device-scroll__hint");
+        if (hint && box.scrollTop > 18) hint.classList.add("is-hidden");
+      }, { passive: true });
+    });
+
+    requestAnimationFrame(syncScale);
+  };
+
+  const openViewer = (projId, trigger, preferredMode) => {
+    const idx = PROJECTS.findIndex((item) => item.id === projId);
+    if (idx < 0) return;
+    currentIdx = idx;
+    const p = PROJECTS[idx];
+    lastTrigger = trigger || document.activeElement;
+    deviceMode = preferredMode || (state.vw <= 720 ? "mobile" : "pc");
+    liveMode = Boolean(p.embeddable);
+
+    modal.hidden = false;
+    document.body.classList.add("is-overlay-open");
+    setBackgroundInert(true);
+    if (state.lenis) state.lenis.stop();
+    renderStage();
+    modal.querySelector("[data-close-viewer]")?.focus();
+  };
+
+  const closeViewer = () => {
+    modal.hidden = true;
+    stageEl.innerHTML = "";
+    document.body.classList.remove("is-overlay-open");
+    setBackgroundInert(false);
+    if (state.lenis) state.lenis.start();
+    if (lastTrigger && typeof lastTrigger.focus === "function") lastTrigger.focus();
+  };
+
+  document.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-inspect]");
+    if (!btn) return;
+    openViewer(btn.dataset.inspect, btn, btn.dataset.inspectMode);
+  });
+
+  modeBtns.forEach((b) => {
+    b.addEventListener("click", () => {
+      deviceMode = b.dataset.viewerMode;
+      renderStage();
+    });
+  });
+
+  sourceBtn.addEventListener("click", () => {
+    liveMode = !liveMode;
+    renderStage();
+  });
+
+  modal.querySelectorAll("[data-viewer-step]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const step = Number(btn.dataset.viewerStep || 1);
+      currentIdx = (currentIdx + step + PROJECTS.length) % PROJECTS.length;
+      liveMode = Boolean(PROJECTS[currentIdx]?.embeddable);
+      renderStage();
+    });
+  });
+
+  window.addEventListener("resize", () => {
+    if (!modal.hidden) requestAnimationFrame(syncScale);
+  }, { passive: true });
+
+  modal.querySelectorAll("[data-close-viewer]").forEach((b) => b.addEventListener("click", closeViewer));
+  trapFocusIn(modal, closeViewer);
+}
+
 export function initFooterMotion() {
   const gsap = window.gsap;
   const ScrollTrigger = window.ScrollTrigger;
   if (gsap && ScrollTrigger && !state.motionOff) {
     const wordmark = document.querySelector(".footer__wordmark");
     if (wordmark) {
-      gsap.from(wordmark, {
-        yPercent: 28, opacity: 0, duration: 0.9, ease: "expo.out",
-        scrollTrigger: { trigger: ".footer", start: "top 75%", once: true },
-      });
+      gsap.fromTo(
+        wordmark,
+        { yPercent: 44, opacity: 0.25 },
+        {
+          yPercent: 0,
+          opacity: 1,
+          ease: "none",
+          scrollTrigger: { trigger: ".footer", start: "top 95%", end: "bottom bottom", scrub: true },
+        }
+      );
     }
   }
 
@@ -478,6 +722,9 @@ export function initShared() {
   initThemeToggle();
   initNav();
   initEnquiryDrawer();
+  initSiteViewer();
+  initCopyChips();
+  initTextRollLinks();
   initPageTransitions();
   initCursorAndMagnetics();
   initMotionSwitch();
