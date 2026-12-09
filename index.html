@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>novark — Websites, AI Chatbots &amp; Online Stores</title>
+  <meta name="description" content="novark is a digital agency building bespoke websites, AI chatbots, and online stores for local businesses across Shillong and beyond." />
+  <meta property="og:title" content="novark — We build what brings customers." />
+  <meta property="og:description" content="Websites, AI chatbots, and online stores designed for clarity, high motion, and real customer conversion." />
+  <meta property="og:image" content="assets/img/og-cover.png" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+
+  <script>
+    (function () {
+      var r = document.documentElement;
+      r.classList.add("js");
+      if (window.matchMedia("(pointer: coarse)").matches) r.classList.add("touch");
+      if (localStorage.getItem("novark_motion") === "off") r.classList.add("motion-off");
+    })();
+  </script>
+
+  <!-- Import map MUST precede modulepreload for Three.js resolution under CPU throttling -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three/three.module.js",
+        "three/addons/": "./vendor/three/examples/jsm/"
+      }
+    }
+  </script>
+  <link rel="modulepreload" href="vendor/three/three.module.js" />
+  <link rel="modulepreload" href="vendor/three/examples/jsm/environments/RoomEnvironment.js" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- Preloader (exact novark peak + dot animation matching launch reel) -->
+  <div id="loader" class="loader" aria-label="Loading novark">
+    <div class="loader__inner">
+      <svg class="loader__svg" viewBox="150 30 520 156" role="img" aria-label="novark">
+        <defs>
+          <clipPath id="ld-k-clip"><rect x="594" y="84" width="110" height="92" /></clipPath>
+        </defs>
+        <g class="ld-wing">
+          <path d="M 166 84 L 166 176 M 166 126 A 35 35.25 0 0 1 236 126 L 236 176" fill="none" stroke="#FFFFFF" stroke-width="13.5" stroke-linecap="butt" stroke-linejoin="miter" />
+          <circle cx="298" cy="130" r="39.25" fill="none" stroke="#FFFFFF" stroke-width="13.5" />
+          <polygon points="366,84 381,84 412.4,146 412.4,176" fill="#FFFFFF" />
+        </g>
+        <polygon id="ld-peak-left" points="412,146 412,176 443.4,114 443.4,84" fill="#FFFFFF" />
+        <polygon id="ld-peak-right" points="442.8,84 442.8,114 474,176 489,176" fill="#FFFFFF" />
+        <circle id="ld-dot" cx="443" cy="158" r="9.5" fill="#D94326" />
+        <g class="ld-wing">
+          <path d="M 520 84 L 520 176 M 520 124 A 30 33.25 0 0 1 568 90.75" fill="none" stroke="#FFFFFF" stroke-width="13.5" stroke-linecap="butt" />
+          <path d="M 594 36 L 594 176" fill="none" stroke="#FFFFFF" stroke-width="13.5" stroke-linecap="butt" />
+          <g clip-path="url(#ld-k-clip)">
+            <path d="M 656 80 L 598 130 L 660 180" fill="none" stroke="#FFFFFF" stroke-width="13.5" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="8" />
+          </g>
+        </g>
+      </svg>
+      <div class="loader__meta">
+        <span>DIGITAL AGENCY · SHILLONG &amp; BEYOND</span>
+        <span id="loader-pct">0%</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Shared Page Transition Wipe -->
+  <div id="page-wipe" class="page-wipe" aria-hidden="true">
+    <svg viewBox="390 78 106 106">
+      <polygon points="397,176 412,176 443.4,114 443.4,84" fill="#FFFFFF" />
+      <polygon points="442.8,84 442.8,114 474,176 489,176" fill="#FFFFFF" />
+      <circle cx="443" cy="158" r="9.5" fill="#D94326" />
+    </svg>
+  </div>
+
+  <!-- Custom Cursor (Fine pointers only) -->
+  <div id="cursor" class="cursor" aria-hidden="true">
+    <div class="cursor__dot"><span class="cursor__label"></span></div>
+  </div>
+
+  <!-- Navigation (outer handles scroll hide; inner handles entrance) -->
+  <header class="nav">
+    <div class="nav__inner">
+      <nav class="nav__links" aria-label="Primary navigation">
+        <a class="nav__link" href="work.html">Work</a>
+        <a class="nav__link" href="about.html">About</a>
+      </nav>
+      <a class="nav__brand" href="index.html" aria-label="novark home">
+        <svg viewBox="156 32 512 152" aria-hidden="true">
+          <defs><clipPath id="nav-k-clip"><rect x="594" y="84" width="110" height="92" /></clipPath></defs>
+          <path d="M 166 84 L 166 176 M 166 126 A 35 35.25 0 0 1 236 126 L 236 176" fill="none" stroke="currentColor" stroke-width="13.5" stroke-linecap="butt" stroke-linejoin="miter" />
+          <circle cx="298" cy="130" r="39.25" fill="none" stroke="currentColor" stroke-width="13.5" />
+          <polygon points="366,84 381,84 412.4,146 412.4,176" fill="currentColor" />
+          <polygon points="412,146 412,176 443.4,114 443.4,84" fill="currentColor" />
+          <polygon points="442.8,84 442.8,114 474,176 489,176" fill="currentColor" />
+          <circle cx="443" cy="158" r="9.5" fill="#D94326" />
+          <path d="M 520 84 L 520 176 M 520 124 A 30 33.25 0 0 1 568 90.75" fill="none" stroke="currentColor" stroke-width="13.5" stroke-linecap="butt" />
+          <path d="M 594 36 L 594 176" fill="none" stroke="currentColor" stroke-width="13.5" stroke-linecap="butt" />
+          <g clip-path="url(#nav-k-clip)">
+            <path d="M 656 80 L 598 130 L 660 180" fill="none" stroke="currentColor" stroke-width="13.5" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="8" />
+          </g>
+        </svg>
+      </a>
+      <div class="nav__actions">
+        <button type="button" class="btn btn--primary nav__cta btn-magnetic" data-open-enquiry data-cursor="Start">Start a project</button>
+        <button type="button" class="nav__menu-btn" data-menu-toggle aria-expanded="false" aria-controls="mobile-drawer">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div id="mobile-drawer" class="mobile-drawer" hidden>
+    <div class="mobile-drawer__top">
+      <span class="t-kicker" style="color: var(--dark-muted);">NOVARK STUDIO</span>
+      <button type="button" class="nav__menu-btn" style="display:inline-flex;border-color:rgba(255,255,255,0.24);" data-menu-close>Close</button>
+    </div>
+    <nav class="mobile-drawer__nav" aria-label="Mobile navigation">
+      <a href="index.html">Home</a>
+      <a href="work.html">Work</a>
+      <a href="about.html">About</a>
+    </nav>
+    <div class="mobile-drawer__foot">
+      <button type="button" class="btn btn--light" data-open-enquiry>Start a project on WhatsApp</button>
+      <span class="t-kicker" style="color: var(--dark-muted);">WhatsApp · +91 92334 85873</span>
+    </div>
+  </div>
+
+  <!-- Fixed 3D Stage & Dual-Layer Orbiting Badges -->
+  <canvas id="stage" aria-hidden="true"></canvas>
+  <div id="badges-back" class="badges-layer" aria-hidden="true">
+    <div id="badge-websites" class="orbit-badge"><span class="num">01</span>Websites</div>
+    <div id="badge-chatbots" class="orbit-badge"><span class="num">02</span>AI Chatbots</div>
+    <div id="badge-stores" class="orbit-badge"><span class="num">03</span>Online Stores</div>
+  </div>
+  <div id="badges-front" class="badges-layer" aria-hidden="true"></div>
+
+  <main id="main">
+    <!-- 1. Hero -->
+    <section id="hero" class="hero">
+      <div class="hero__grid">
+        <div class="hero__copy">
+          <span class="t-kicker">DIGITAL AGENCY · SHILLONG &amp; BEYOND</span>
+          <h1 class="t-display hero__h1">
+            <span class="split-line"><span class="split-line__inner">We build what</span></span>
+            <span class="split-line"><span class="split-line__inner">brings customers.</span></span>
+          </h1>
+          <p class="hero__sub">Websites, AI chatbots, and online stores built with architectural clarity and deliberate motion for local businesses.</p>
+          <div class="hero__actions">
+            <button type="button" class="btn btn--primary btn-magnetic" data-open-enquiry data-cursor="Book">Start a project</button>
+            <a class="btn-link" href="work.html" data-cursor="Explore">View selected work</a>
+          </div>
+        </div>
+        <div class="hero__stage-spacer">
+          <img id="scene-poster" src="assets/3d/novark-mark-poster.webp" alt="Sculpted novark peak mark" />
+        </div>
+      </div>
+      <div class="hero__scroll-cue" aria-hidden="true">
+        <span class="hero__scroll-line"></span>
+        <span>Scroll to unfold</span>
+      </div>
+    </section>
+
+    <!-- 2. 3D Scroll Chapter 1: Mark Turn -->
+    <section id="story-turn" class="chapter chapter--turn" aria-label="Brand craft chapter">
+      <div class="chapter__sticky">
+        <div class="chapter__hud">
+          <div class="corner-tl">
+            <span class="t-kicker">01 / CRAFT</span>
+            <h2 class="t-display chapter__title">Built to feel unmistakable.</h2>
+          </div>
+          <div class="corner-br">
+            <p class="chapter__desc">No recycled templates. Every layout, transition, and material choice earns attention for your brand.</p>
+          </div>
+          <div class="chapter__progress" aria-hidden="true">
+            <span class="t-kicker">01</span>
+            <div class="chapter__bar"><div id="bar-turn" class="chapter__bar-fill"></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 3D Scroll Chapter 2: Peak Opens into 3 Services -->
+    <section id="story-open" class="chapter chapter--open" aria-label="Three core capabilities chapter">
+      <div class="chapter__sticky">
+        <div class="chapter__hud">
+          <div class="corner-tl">
+            <span id="open-service-num" class="t-kicker">01 / 03</span>
+            <h2 id="open-service-title" class="t-display chapter__title">Websites</h2>
+          </div>
+          <div class="corner-bl">
+            <p id="open-service-line" class="chapter__desc">Editorial design and rapid local performance built to convert.</p>
+          </div>
+          <div class="chapter__progress" aria-hidden="true">
+            <span class="t-kicker">02</span>
+            <div class="chapter__bar"><div id="bar-open" class="chapter__bar-fill"></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 3D Scroll Chapter 3: Re-form & Clean Handoff -->
+    <section id="story-reform" class="chapter chapter--reform" aria-label="Resolution chapter">
+      <div class="chapter__sticky">
+        <div class="chapter__hud">
+          <div id="reform-title" class="corner-tl">
+            <span class="t-kicker">03 / OUTCOME</span>
+            <h2 class="t-display chapter__title">One cohesive system.</h2>
+          </div>
+          <div id="reform-sub" class="corner-br">
+            <p class="chapter__desc">Design, motion, and WhatsApp conversion locked into one clean launch.</p>
+          </div>
+          <div class="chapter__progress" aria-hidden="true">
+            <span class="t-kicker">03</span>
+            <div class="chapter__bar"><div id="bar-reform" class="chapter__bar-fill"></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Featured Clients & Proof -->
+    <section id="clients" class="section clients-section">
+      <svg class="clients-watermark" viewBox="390 78 106 106" aria-hidden="true">
+        <polygon points="397,176 412,176 443.4,114 443.4,84" fill="currentColor" />
+        <polygon points="442.8,84 442.8,114 474,176 489,176" fill="currentColor" />
+        <circle cx="443" cy="158" r="9.5" fill="currentColor" />
+      </svg>
+      <div class="container">
+        <span class="t-kicker">TRUSTED LOCALLY</span>
+        <p id="manifesto-text" class="manifesto">
+          Great local businesses deserve digital flagships that look credible in seconds, load effortlessly on every phone, and bring real customers through the door.
+        </p>
+
+        <div class="proof-grid">
+          <div class="proof-item">
+            <div class="proof-num"><span data-count-to="20" data-count-suffix="+">20+</span></div>
+            <p class="proof-label">Clients partnered in the last 6 months</p>
+          </div>
+          <div class="proof-item">
+            <div class="proof-num"><span data-count-to="3">3</span><span class="accent">.</span></div>
+            <p class="proof-label">Focused disciplines: Web, AI &amp; Stores</p>
+          </div>
+          <div class="proof-item">
+            <div class="proof-num"><span data-count-to="60">60</span><span class="accent">fps</span></div>
+            <p class="proof-label">Motion engineered for mobile first</p>
+          </div>
+          <div class="proof-item">
+            <div class="proof-num">1<span class="accent">:</span>1</div>
+            <p class="proof-label">Direct studio workflow across Shillong &amp; beyond</p>
+          </div>
+        </div>
+
+        <div class="client-wall__head">
+          <span class="t-kicker">FEATURED CLIENT ROSTER</span>
+          <span class="t-kicker">HOVER TO INSPECT · SCOPE</span>
+        </div>
+        <div id="client-roster" aria-label="Featured clients"></div>
+      </div>
+    </section>
+
+    <!-- 6. Services (Full-Width Bands + 4-Layer Parallax) -->
+    <section id="services" class="section services-section">
+      <div class="container services-head">
+        <span class="t-kicker">CAPABILITIES</span>
+        <h2 class="t-display" style="font-size: clamp(2.6rem, 5.6vw, 5rem); margin-top: 12px;">Three ways we help you grow.</h2>
+      </div>
+      <div id="services-list"></div>
+    </section>
+
+    <!-- 7. Process (4 Steps + SVG Line Draw) -->
+    <section id="process" class="section process-section">
+      <div class="container">
+        <span class="t-kicker">HOW A PROJECT WORKS</span>
+        <h2 class="t-display" style="font-size: clamp(2.4rem, 4.8vw, 4.4rem); margin-top: 12px;">Four quiet steps from brief to launch.</h2>
+        <div class="process-wrap">
+          <svg class="process-svg" viewBox="0 0 1200 44" preserveAspectRatio="none" aria-hidden="true">
+            <line x1="7" y1="22" x2="928" y2="22" stroke="rgba(17,17,16,0.14)" stroke-width="1.5" />
+            <path id="process-line" d="M 7 22 L 928 22" fill="none" stroke="#D94326" stroke-width="2" />
+          </svg>
+          <div id="process-steps" class="process-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Selected Work Teaser -->
+    <section id="selected-work" class="section selected-work">
+      <div class="container">
+        <span class="t-kicker">SELECTED WORK</span>
+        <h2 class="t-display" style="font-size: clamp(2.4rem, 4.8vw, 4.4rem); margin-top: 12px;">Recent launches.</h2>
+        <div id="work-teaser" class="work-teaser-grid"></div>
+        <div class="all-work-cta">
+          <a class="all-work-link" href="work.html" data-cursor="All">
+            ALL WORK<sup>06</sup>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 9. Footer -->
+  <footer id="footer" class="footer">
+    <div class="container">
+      <div class="footer__top">
+        <div>
+          <span class="t-kicker" style="color: var(--dark-muted);">READY WHEN YOU ARE</span>
+          <h2 class="t-display footer__headline">Let&rsquo;s build what brings your next customers.</h2>
+          <button type="button" class="btn btn--light btn-magnetic" data-open-enquiry data-cursor="Chat">Start a project on WhatsApp</button>
+        </div>
+        <div class="footer__contacts">
+          <div>
+            <div class="footer__contact-label">WhatsApp</div>
+            <a class="footer__contact-val" href="https://wa.me/919233485873" target="_blank" rel="noopener">+91 92334 85873</a>
+          </div>
+          <div>
+            <div class="footer__contact-label">Email</div>
+            <a class="footer__contact-val" href="mailto:hello@novark.studio">hello@novark.studio</a>
+          </div>
+          <div>
+            <div class="footer__contact-label">Instagram</div>
+            <span class="footer__contact-val">@novark.studio</span>
+          </div>
+          <div>
+            <div class="footer__contact-label">Studio</div>
+            <span class="footer__contact-val">Shillong &amp; Beyond</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer__wordmark-wrap">
+        <svg class="footer__wordmark" viewBox="156 32 512 152" role="img" aria-label="novark">
+          <defs><clipPath id="ft-k-clip"><rect x="594" y="84" width="110" height="92" /></clipPath></defs>
+          <path d="M 166 84 L 166 176 M 166 126 A 35 35.25 0 0 1 236 126 L 236 176" fill="none" stroke="currentColor" stroke-width="13.5" stroke-linecap="butt" stroke-linejoin="miter" />
+          <circle cx="298" cy="130" r="39.25" fill="none" stroke="currentColor" stroke-width="13.5" />
+          <polygon points="366,84 381,84 412.4,146 412.4,176" fill="currentColor" />
+          <polygon points="412,146 412,176 443.4,114 443.4,84" fill="currentColor" />
+          <polygon points="442.8,84 442.8,114 474,176 489,176" fill="currentColor" />
+          <circle cx="443" cy="158" r="9.5" fill="#D94326" />
+          <path d="M 520 84 L 520 176 M 520 124 A 30 33.25 0 0 1 568 90.75" fill="none" stroke="currentColor" stroke-width="13.5" stroke-linecap="butt" />
+          <path d="M 594 36 L 594 176" fill="none" stroke="currentColor" stroke-width="13.5" stroke-linecap="butt" />
+          <g clip-path="url(#ft-k-clip)">
+            <path d="M 656 80 L 598 130 L 660 180" fill="none" stroke="currentColor" stroke-width="13.5" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="8" />
+          </g>
+        </svg>
+      </div>
+
+      <div class="footer__bar">
+        <span>&copy; 2026 novark · Websites, AI Chatbots &amp; Online Stores</span>
+        <button type="button" class="motion-switch" data-motion-toggle aria-pressed="true">
+          <span class="motion-switch__dot" aria-hidden="true"></span>
+          <span>Motion: <strong data-motion-value>On</strong></span>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Floating WhatsApp Bar -->
+  <div class="mobile-wa-bar" aria-label="Quick project action">
+    <span style="font-size:0.8125rem;font-weight:600;">Ready to start?</span>
+    <button type="button" class="btn btn--light" style="min-height:38px;padding:0 14px;font-size:0.8125rem;" data-open-enquiry>WhatsApp novark</button>
+  </div>
+
+  <!-- WhatsApp Project Enquiry Drawer -->
+  <div id="project-drawer" class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" hidden>
+    <div class="drawer__backdrop" data-close-enquiry></div>
+    <div class="drawer__panel">
+      <div class="drawer__head">
+        <div>
+          <span class="t-kicker">PROJECT BRIEF</span>
+          <h2 id="drawer-title" class="t-display" style="font-size:2rem;margin-top:6px;">Start with novark.</h2>
+        </div>
+        <button type="button" class="drawer__close" data-close-enquiry aria-label="Close project brief">&times;</button>
+      </div>
+
+      <form id="enquiry-form" style="display:flex;flex-direction:column;gap:18px;">
+        <div class="field">
+          <span id="enq-service-label" class="t-kicker" style="display:block;letter-spacing:0.08em;">Service needed</span>
+          <input id="enq-service" type="hidden" value="Website" />
+          <div class="chip-row" role="group" aria-labelledby="enq-service-label">
+            <button type="button" class="chip is-active" data-service-chip="Website" aria-pressed="true">Website</button>
+            <button type="button" class="chip" data-service-chip="AI Chatbot" aria-pressed="false">AI Chatbot</button>
+            <button type="button" class="chip" data-service-chip="Online Store" aria-pressed="false">Online Store</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="enq-name">Your name</label>
+          <input id="enq-name" type="text" autocomplete="name" placeholder="e.g. Jeremy" required />
+        </div>
+        <div class="field">
+          <label for="enq-biz">Business name</label>
+          <input id="enq-biz" type="text" autocomplete="organization" placeholder="e.g. Studio or local shop" />
+        </div>
+        <div class="field">
+          <label for="enq-date">Preferred call or target date</label>
+          <input id="enq-date" type="date" />
+        </div>
+        <div class="field">
+          <label for="enq-notes">What are we building?</label>
+          <textarea id="enq-notes" placeholder="Pages, WhatsApp booking, store catalogue, or timeline..."></textarea>
+        </div>
+        <div class="drawer__actions">
+          <button type="submit" class="btn btn--primary">Send on WhatsApp (+91 92334 85873)</button>
+          <button type="button" class="btn btn--ghost" data-copy-wa>Copy formatted brief</button>
+        </div>
+        <div id="enq-status" class="drawer__status" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </div>
+
+  <script defer src="vendor/gsap/gsap.min.js"></script>
+  <script defer src="vendor/gsap/ScrollTrigger.min.js"></script>
+  <script defer src="vendor/lenis/lenis.min.js"></script>
+  <script type="module" src="js/home.js"></script>
+</body>
+</html>

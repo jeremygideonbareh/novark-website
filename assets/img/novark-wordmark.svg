@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="156 32 512 152" role="img" aria-label="novark">
+  <defs>
+    <clipPath id="novark-k-clip">
+      <rect x="594" y="84" width="110" height="92"/>
+    </clipPath>
+  </defs>
+  <!-- n -->
+  <path d="M 166 84 L 166 176 M 166 126 A 35 35.25 0 0 1 236 126 L 236 176" fill="none" stroke="currentColor" stroke-width="13.5" stroke-linecap="butt" stroke-linejoin="miter"/>
+  <!-- o -->
+  <circle cx="298" cy="130" r="39.25" fill="none" stroke="currentColor" stroke-width="13.5"/>
+  <!-- v left arm -->
+  <polygon points="366,84 381,84 412.4,146 412.4,176" fill="currentColor"/>
+  <!-- shared peak left leg -->
+  <polygon points="412,146 412,176 443.4,114 443.4,84" fill="currentColor"/>
+  <!-- peak right leg -->
+  <polygon points="442.8,84 442.8,114 474,176 489,176" fill="currentColor"/>
+  <!-- center dot -->
+  <circle cx="443" cy="158" r="9.5" fill="currentColor"/>
+  <!-- r -->
+  <path d="M 520 84 L 520 176 M 520 124 A 30 33.25 0 0 1 568 90.75" fill="none" stroke="currentColor" stroke-width="13.5" stroke-linecap="butt"/>
+  <!-- k -->
+  <path d="M 594 36 L 594 176" fill="none" stroke="currentColor" stroke-width="13.5" stroke-linecap="butt"/>
+  <g clip-path="url(#novark-k-clip)">
+    <path d="M 656 80 L 598 130 L 660 180" fill="none" stroke="currentColor" stroke-width="13.5" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="8"/>
+  </g>
+</svg>
