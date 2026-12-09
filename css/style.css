@@ -489,61 +489,131 @@ body.is-overlay-open .cursor { opacity: 0 !important; }
 }
 
 /* ==========================================================================
-   Duo Kinetic va• Logo Anchor (#studio-anchor)
+   Duo Sticky va• Logo Anchor & Foreground Selected Work (#studio-anchor)
    ========================================================================== */
 .section {
   position: relative;
   z-index: 6;
   padding-block: clamp(76px, 10vw, 140px);
 }
-.anchor-section {
+.anchor-intro {
+  position: relative;
+  z-index: 6;
+  background: var(--bg);
+  overflow-x: clip;
+  border-bottom: 1px solid var(--rule);
+  --anchor-mark-h: clamp(148px, 27vh, 248px);
+  --anchor-media-w: clamp(320px, 40vw, 540px);
+}
+.anchor-stage-sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
   text-align: center;
   overflow: hidden;
-  border-bottom: 1px solid var(--rule);
+  padding: calc(var(--nav-h) + 12px) 4vw 24px;
+  pointer-events: none;
+}
+.anchor-eyebrow,
+.anchor-title,
+.anchor-desc {
+  will-change: transform, opacity;
 }
 .anchor-title {
-  font-size: clamp(2.8rem, 7.2vw, 6.8rem);
-  max-width: 14ch;
-  margin: 14px auto 48px;
+  font-size: clamp(2.6rem, 6.2vw, 5.6rem);
+  max-width: 15ch;
+  margin: 12px auto 32px;
 }
-.anchor-stage {
+.anchor-desc {
+  max-width: 48ch;
+  margin: 28px auto 0;
+  color: var(--ink-muted);
+  font-size: clamp(0.95rem, 1.2vw, 1.0625rem);
+}
+.anchor-row {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: clamp(18px, 4vw, 56px);
-  width: var(--container);
-  margin-inline: auto;
+  width: 100%;
+  height: var(--anchor-mark-h);
+  margin: 0 auto;
+  will-change: transform;
 }
-.anchor-half {
-  width: clamp(68px, 11vw, 150px);
-  height: auto;
+.anchor-slot {
+  position: relative;
+  z-index: 3;
+  height: var(--anchor-mark-h);
+  flex: 0 0 auto;
   color: var(--ink);
-  flex-shrink: 0;
-  will-change: transform, color;
+  will-change: transform;
 }
-.anchor-photo {
-  width: min(440px, 52vw);
-  aspect-ratio: 1 / 1;
+.anchor-slot--right {
+  margin-left: calc(var(--anchor-mark-h) * -10.4 / 92);
+}
+.anchor-svg {
+  display: block;
+  height: 100%;
+  width: auto;
+}
+.anchor-red-wrap {
+  position: absolute;
+  inset: 0;
+  color: var(--accent);
+  clip-path: inset(0% 0% 100% 0%);
+  will-change: clip-path;
+}
+.anchor-media {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 2;
+  width: var(--anchor-media-w);
+  height: var(--anchor-mark-h);
+  transform: translate3d(-50%, -50%, 0);
   overflow: hidden;
   border: 1px solid var(--rule);
+  will-change: clip-path, opacity;
 }
-.anchor-photo img {
+.anchor-media img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  display: block;
+}
+.anchor-collapse-spacer {
+  height: 115vh;
+  pointer-events: none;
 }
 
 /* ==========================================================================
-   Duo Selected Work (#selected-work)
+   Duo Selected Work passing in front of pinned va• (#selected-work)
    ========================================================================== */
+.anchor-works {
+  position: relative;
+  z-index: 3;
+  padding-block: clamp(48px, 6vw, 96px) clamp(88px, 11vw, 150px);
+}
+.anchor-works__head {
+  display: inline-block;
+  background: var(--bg);
+  padding: 12px 24px 16px 0;
+}
 .work-teaser-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(32px, 5vw, 72px);
-  margin-top: 48px;
+  column-gap: clamp(48px, 10vw, 156px);
+  row-gap: clamp(56px, 8vw, 108px);
+  margin-top: 40px;
   align-items: start;
 }
-.teaser-card:nth-child(2n) { margin-top: 72px; }
+.teaser-card:nth-child(2n) { margin-top: 96px; }
 .teaser-card__media {
   position: relative;
   aspect-ratio: 16 / 10;
@@ -555,15 +625,17 @@ body.is-overlay-open .cursor { opacity: 0 !important; }
   width: 100%; height: 114%; object-fit: cover; object-position: top center; will-change: transform;
 }
 .teaser-card__foot {
-  display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-top: 14px;
+  display: flex; justify-content: space-between; align-items: baseline; gap: 16px;
+  padding: 14px 16px; background: var(--bg); border: 1px solid var(--rule); border-top: 0;
 }
 .teaser-card__name {
   font-family: var(--font-display); font-size: clamp(1.6rem, 2.4vw, 2.2rem);
   font-weight: 700; letter-spacing: -0.01em; text-transform: uppercase;
 }
-.all-work-cta { display: flex; justify-content: flex-end; margin-top: 56px; }
+.all-work-cta { display: flex; justify-content: flex-end; margin-top: 64px; }
 .all-work-link {
   display: inline-flex; align-items: flex-start; gap: 10px;
+  background: var(--bg); padding: 10px 18px; border: 1px solid var(--rule);
   font-family: var(--font-display); font-size: clamp(3rem, 7.5vw, 6.8rem);
   font-weight: 800; letter-spacing: -0.02em; line-height: 0.88; transition: color 0.25s ease;
 }
@@ -896,7 +968,10 @@ html.motion-off .motion-switch__dot { background: var(--dark-muted); }
   .hero-hud { padding-bottom: 36px; }
   .hero-hud__coords { display: none; }
   .hero-hud__time { display: none; }
-  .anchor-photo { width: min(300px, 56vw); }
+  .anchor-intro { --anchor-mark-h: clamp(88px, 23vw, 128px); --anchor-media-w: min(172px, 43vw); }
+  .anchor-collapse-spacer { height: 75vh; }
+  .anchor-title { margin: 10px auto 22px; }
+  .anchor-desc { margin-top: 20px; }
   .proof-grid, .process-grid, .values-grid, .footer__contacts { grid-template-columns: 1fr; }
   .proof-item { border-right: 0; border-bottom: 1px solid var(--rule); padding: 20px 0 !important; }
   .proof-item:last-child { border-bottom: 0; }
@@ -916,3 +991,8 @@ html.motion-off .hero-scroll { height: 100vh; }
 html.motion-off .hero-sticky { position: relative; }
 html.motion-off .manifesto .word { opacity: 1 !important; }
 html.motion-off .process-step__dot { background: var(--accent); border-color: var(--accent); }
+html.motion-off .anchor-stage-sticky { position: relative; height: auto; padding-block: 72px; }
+html.motion-off .anchor-collapse-spacer { display: none; }
+html.motion-off .anchor-row { gap: 24px; }
+html.motion-off .anchor-slot--right { margin-left: 0; }
+html.motion-off .anchor-media { position: relative; left: auto; top: auto; transform: none; }

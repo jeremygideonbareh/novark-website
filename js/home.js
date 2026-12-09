@@ -248,20 +248,72 @@ function initDuoAnimations() {
   const ScrollTrigger = window.ScrollTrigger;
   if (!gsap || !ScrollTrigger || state.motionOff) return;
 
-  // 1. Duo Kinetic va• Logo Anchor (parting halves + vermilion transition)
-  const anchorLeft = document.getElementById("anchor-left");
-  const anchorRight = document.getElementById("anchor-right");
-  if (anchorLeft && anchorRight) {
-    const tl = gsap.timeline({
-      scrollTrigger: {
-        trigger: "#studio-anchor",
-        start: "top 80%",
-        end: "bottom 35%",
-        scrub: true,
+  // 1. Duo Studio 5-Phase Sticky va• Logo Choreography
+  const anchorSection = document.getElementById("studio-anchor");
+  const spacer = document.getElementById("anchor-collapse-spacer");
+  const anchorRow = document.getElementById("anchor-row");
+  const anchorLeft = document.getElementById("anchor-slot-left");
+  const anchorRight = document.getElementById("anchor-slot-right");
+  const anchorMedia = document.getElementById("anchor-media");
+  if (anchorSection && spacer && anchorRow && anchorLeft && anchorRight && anchorMedia) {
+    const eyebrowEl = anchorSection.querySelector(".anchor-eyebrow");
+    const titleEl = anchorSection.querySelector(".anchor-title");
+    const descEl = anchorSection.querySelector(".anchor-desc");
+    const redWraps = anchorSection.querySelectorAll(".anchor-red-wrap");
+    const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+
+    let dx = 220;
+    let rowLift = 48;
+
+    const measureAnchor = () => {
+      const markH = anchorLeft.offsetHeight || 200;
+      const mediaW = anchorMedia.offsetWidth || 420;
+      const overlap = markH * (10.4 / 92);
+      const gap = state.vw <= 720 ? 12 : 24;
+      dx = mediaW / 2 + gap + overlap / 2;
+      rowLift = Math.max(24, ((titleEl?.offsetHeight || 0) + (eyebrowEl?.offsetHeight || 0)) * 0.34);
+    };
+
+    const applyAnchorProgress = (p) => {
+      const collapseP = clamp((p - 0.05) / 0.47);
+      const liftP = clamp((p - 0.44) / 0.30);
+      const redP = clamp((p - 0.56) / 0.38);
+
+      anchorLeft.style.transform = `translate3d(${(-dx * (1 - collapseP)).toFixed(2)}px, 0, 0)`;
+      anchorRight.style.transform = `translate3d(${(dx * (1 - collapseP)).toFixed(2)}px, 0, 0)`;
+
+      const clipPct = (collapseP * 50).toFixed(2);
+      anchorMedia.style.clipPath = `inset(0% ${clipPct}% 0% ${clipPct}%)`;
+      anchorMedia.style.opacity = collapseP >= 0.985 ? "0" : "1";
+
+      [eyebrowEl, titleEl, descEl].forEach((el) => {
+        if (!el) return;
+        el.style.transform = `translate3d(0, ${(-72 * liftP).toFixed(1)}px, 0)`;
+        el.style.opacity = (1 - liftP).toFixed(3);
+      });
+
+      anchorRow.style.transform = `translate3d(0, ${(-rowLift * liftP).toFixed(1)}px, 0)`;
+
+      const botInset = ((1 - redP) * 100).toFixed(2);
+      redWraps.forEach((wrap) => {
+        wrap.style.clipPath = `inset(0% 0% ${botInset}% 0%)`;
+      });
+    };
+
+    measureAnchor();
+    applyAnchorProgress(0);
+    ScrollTrigger.addEventListener("refreshInit", measureAnchor);
+    ScrollTrigger.create({
+      trigger: "#studio-anchor",
+      start: "top top",
+      end: () => `+=${spacer.offsetHeight || Math.round(state.vh * 1.15)}`,
+      scrub: true,
+      onUpdate: (s) => applyAnchorProgress(s.progress),
+      onRefresh: (s) => {
+        measureAnchor();
+        applyAnchorProgress(s.progress);
       },
     });
-    tl.to(anchorLeft, { x: -38, y: 8, scale: 1.14, color: "#D94326", ease: "none" }, 0)
-      .to(anchorRight, { x: 38, y: -8, scale: 1.14, color: "#D94326", ease: "none" }, 0);
   }
 
   // 2. Selected Work clip-path reveals + inner image parallax

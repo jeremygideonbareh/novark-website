@@ -181,35 +181,56 @@
       </div>
     </section>
 
-    <!-- 2. Duo Studio Kinetic va• Logo Anchor -->
-    <section id="studio-anchor" class="section anchor-section">
-      <div class="container">
-        <span class="t-kicker">AN INDEPENDENT DIGITAL AGENCY</span>
+    <!-- 2. Duo Studio Sticky va• Anchor + Selected Work Backdrop -->
+    <section id="studio-anchor" class="anchor-intro">
+      <div class="anchor-stage-sticky">
+        <span class="t-kicker anchor-eyebrow">AN INDEPENDENT DIGITAL AGENCY</span>
         <h2 class="t-display anchor-title">A studio for building growth</h2>
-        <div class="anchor-stage">
-          <svg id="anchor-left" class="anchor-half" viewBox="360 78 90 104" aria-hidden="true">
-            <polygon points="366,84 381,84 412.4,146 412.4,176" fill="currentColor" />
-            <polygon points="412,146 412,176 443.4,114 443.4,84" fill="currentColor" />
-          </svg>
-          <div class="anchor-photo">
+        <div id="anchor-row" class="anchor-row">
+          <div id="anchor-slot-left" class="anchor-slot anchor-slot--left">
+            <svg class="anchor-svg" viewBox="366 84 77.4 92" aria-hidden="true">
+              <polygon points="366,84 381,84 412.4,146 412.4,176" fill="currentColor" />
+              <polygon points="412,146 412,176 443.4,114 443.4,84" fill="currentColor" />
+            </svg>
+            <span class="anchor-red-wrap" aria-hidden="true">
+              <svg class="anchor-svg anchor-svg--red" viewBox="366 84 77.4 92">
+                <polygon points="366,84 381,84 412.4,146 412.4,176" fill="currentColor" />
+                <polygon points="412,146 412,176 443.4,114 443.4,84" fill="currentColor" />
+              </svg>
+            </span>
+          </div>
+          <div id="anchor-media" class="anchor-media">
             <img src="assets/img/studio-anchor.webp" alt="Sunlit architectural studio workbench with laptop, cotton sketchbook, and espresso cup" loading="lazy" decoding="async" />
           </div>
-          <svg id="anchor-right" class="anchor-half" viewBox="436 78 60 104" aria-hidden="true">
-            <polygon points="442.8,84 442.8,114 474,176 489,176" fill="currentColor" />
-            <circle cx="443" cy="158" r="9.5" fill="currentColor" />
-          </svg>
+          <div id="anchor-slot-right" class="anchor-slot anchor-slot--right">
+            <svg class="anchor-svg" viewBox="433 84 56 92" aria-hidden="true">
+              <polygon points="442.8,84 442.8,114 474,176 489,176" fill="currentColor" />
+              <circle cx="443" cy="158" r="9.5" fill="currentColor" />
+            </svg>
+            <span class="anchor-red-wrap" aria-hidden="true">
+              <svg class="anchor-svg anchor-svg--red" viewBox="433 84 56 92">
+                <polygon points="442.8,84 442.8,114 474,176 489,176" fill="currentColor" />
+                <circle cx="443" cy="158" r="9.5" fill="currentColor" />
+              </svg>
+            </span>
+          </div>
         </div>
+        <p class="anchor-desc">We get behind what local businesses are building and engineer websites, AI chatbots, and online stores that bring customers.</p>
       </div>
-    </section>
 
-    <!-- 3. Duo Selected Work -->
-    <section id="selected-work" class="section">
-      <div class="container">
-        <span class="t-kicker">SELECTED WORK</span>
-        <h2 class="t-display" style="font-size: clamp(2.8rem, 6.2vw, 5.6rem); margin-top: 10px;">Recent client launches.</h2>
-        <div id="work-teaser" class="work-teaser-grid"></div>
-        <div class="all-work-cta">
-          <a class="all-work-link" href="work.html" data-cursor="All">ALL WORK<sup>06</sup></a>
+      <div id="anchor-collapse-spacer" class="anchor-collapse-spacer" aria-hidden="true"></div>
+
+      <!-- 3. Duo Selected Work passing over the pinned vermilion va• mark -->
+      <div id="selected-work" class="anchor-works">
+        <div class="container">
+          <div class="anchor-works__head">
+            <span class="t-kicker">SELECTED WORK</span>
+            <h2 class="t-display" style="font-size: clamp(2.8rem, 6.2vw, 5.6rem); margin-top: 10px;">Recent client launches.</h2>
+          </div>
+          <div id="work-teaser" class="work-teaser-grid"></div>
+          <div class="all-work-cta">
+            <a class="all-work-link" href="work.html" data-cursor="All">ALL WORK<sup>06</sup></a>
+          </div>
         </div>
       </div>
     </section>

@@ -122,8 +122,10 @@ async def main():
         targets = [
             ("d_02_hero_mid", "Hero Mid-Tuck 48%", "#hero", 0.48),
             ("d_03_hero_dusk", "Hero Blue Hour 92%", "#hero", 0.92),
-            ("d_04_anchor", "Duo VA Anchor Split", "#studio-anchor", 0.40),
-            ("d_05_work", "Selected Work", "#selected-work", 0.20),
+            ("d_04_anchor_open", "Duo VA Open (0%)", "#studio-anchor", "anchor_0"),
+            ("d_04b_anchor_closing", "Duo VA Closing (30%)", "#anchor-collapse-spacer", "anchor_30"),
+            ("d_04c_anchor_red", "Duo VA Red Wipe (85%)", "#anchor-collapse-spacer", "anchor_85"),
+            ("d_05_work", "Selected Work Over VA", "#selected-work", "work_mid"),
             ("d_06_manifesto", "Manifesto & Proof", "#about-teaser", 0.45),
             ("d_07_srv_stone", "Services: Stone Band", "#services", 0.28),
             ("d_08_srv_red", "Services: Vermilion Band", "#services", 0.56),
@@ -131,15 +133,34 @@ async def main():
             ("d_10_footer", "Obsidian Footer", "#footer", 0.35),
         ]
         for fname, lbl, sel, frac in targets:
-            await page.evaluate(
-                f"""() => {{
-                  const el = document.querySelector('{sel}');
-                  if (!el) return;
-                  const top = el.getBoundingClientRect().top + window.scrollY;
-                  const h = Math.max(1, el.offsetHeight - window.innerHeight);
-                  window.scrollTo(0, top + (el.offsetHeight > window.innerHeight ? h * {frac} : el.offsetHeight * {frac * 0.6}));
-                }}"""
-            )
+            if isinstance(frac, str):
+                await page.evaluate(
+                    f"""() => {{
+                      const anchor = document.querySelector('#studio-anchor');
+                      const spacer = document.querySelector('#anchor-collapse-spacer');
+                      const work = document.querySelector('#selected-work');
+                      if (!anchor) return;
+                      const anchorTop = anchor.getBoundingClientRect().top + window.scrollY;
+                      const sh = spacer ? spacer.offsetHeight : window.innerHeight * 1.15;
+                      if ('{frac}' === 'anchor_0') window.scrollTo(0, anchorTop);
+                      else if ('{frac}' === 'anchor_30') window.scrollTo(0, anchorTop + sh * 0.30);
+                      else if ('{frac}' === 'anchor_85') window.scrollTo(0, anchorTop + sh * 0.85);
+                      else if ('{frac}' === 'work_mid' && work) {{
+                        const wt = work.getBoundingClientRect().top + window.scrollY;
+                        window.scrollTo(0, wt + window.innerHeight * 0.08);
+                      }}
+                    }}"""
+                )
+            else:
+                await page.evaluate(
+                    f"""() => {{
+                      const el = document.querySelector('{sel}');
+                      if (!el) return;
+                      const top = el.getBoundingClientRect().top + window.scrollY;
+                      const h = Math.max(1, el.offsetHeight - window.innerHeight);
+                      window.scrollTo(0, top + (el.offsetHeight > window.innerHeight ? h * {frac} : el.offsetHeight * {frac * 0.6}));
+                    }}"""
+                )
             await page.wait_for_timeout(720 if sel == "#about-teaser" else 420)
             await snap(fname, lbl)
 
